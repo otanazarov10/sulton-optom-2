@@ -1160,16 +1160,77 @@ main, .section { position: relative; z-index: 5; }
   body { padding: 0; }
 }
 
-/* ==== Final mobile tightening ==== */
+
+/* ==== Final mobile tightening v2 ==== */
 @media (max-width: 600px) {
-  .hero-card-inner { grid-template-columns: 58px 1fr !important; padding: 7px !important; gap: 8px !important; }
-  .hero-card-img { width: 58px !important; max-width: 58px !important; height: 58px !important; }
-  .hero-card-title { font-size: 0.78rem !important; }
-  .hero-card-text { font-size: 0.64rem !important; line-height: 1.25 !important; }
-  .filter-select { font-size: 11px !important; min-height: 32px !important; }
+  .container { width: calc(100% - 14px) !important; }
+  .site-header .container.header-inner { min-height: 42px !important; padding: 4px 0 !important; gap: 6px !important; }
+  .brand-icon { font-size: 1.1rem !important; }
+  .brand-name { font-size: 0.9rem !important; }
+  .nav { width: auto !important; margin-left: auto !important; gap: 4px !important; }
+  .nav-link { padding: 5px 8px !important; font-size: 0.7rem !important; min-height: 28px !important; }
+  .festive-bar { padding: 0 0 4px !important; gap: 6px !important; }
+  .festive-btn { font-size: 0.66rem !important; padding: 4px 8px !important; min-height: 26px !important; }
+  .festive-note { display: none !important; }
+
+  .hero { padding: 6px 0 6px !important; }
+  .hero-inner { gap: 6px !important; }
+  .eyebrow { font-size: 0.58rem !important; margin-bottom: 2px !important; }
+  .hero h1 { font-size: 1rem !important; margin-bottom: 4px !important; line-height: 1.2 !important; }
+  .hero-sub { font-size: 0.7rem !important; margin-bottom: 6px !important; line-height: 1.35 !important; display: block !important; }
+  .hero-note { font-size: 0.62rem !important; padding: 5px 8px !important; gap: 6px !important; line-height: 1.3 !important; }
+  .note-dot { width: 5px !important; height: 5px !important; margin-top: 0 !important; }
+
+  /* keep hero card but make it very compact */
+  .hero-card { display: block !important; margin: 0 !important; }
+  .hero-card-inner { max-width: 100% !important; padding: 6px 8px !important; border-radius: 10px !important; display: grid !important; grid-template-columns: 52px 1fr !important; gap: 8px !important; align-items: center !important; text-align: left !important; box-shadow: none !important; }
+  .hero-card-img { width: 52px !important; max-width: 52px !important; height: 52px !important; aspect-ratio: 1/1 !important; margin: 0 !important; border-radius: 8px !important; object-fit: cover !important; display: block !important; }
+  .hero-card-title { font-size: 0.76rem !important; margin: 0 0 2px !important; line-height: 1.2 !important; }
+  .hero-card-text { font-size: 0.62rem !important; margin: 0 !important; line-height: 1.3 !important; }
+
+  .section { padding: 8px 0 !important; }
+  .section-header { margin-bottom: 6px !important; gap: 4px !important; flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; }
+  .section-title { font-size: 0.98rem !important; margin: 0 !important; }
+  .section-sub { font-size: 0.7rem !important; white-space: nowrap !important; }
+
+  /* toolbar compact: search full width, filter + toggle on one row */
+  .toolbar { gap: 6px !important; margin-bottom: 8px !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; }
+  .search-wrap { flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important; }
+  .search-input { min-height: 34px !important; height: 34px !important; font-size: 14px !important; padding: 6px 10px 6px 32px !important; border-radius: 8px !important; }
+  .search-icon { left: 9px !important; }
+  .search-icon svg { width: 15px !important; height: 15px !important; }
+  .filter-wrap { flex: 0 1 44% !important; width: 44% !important; min-width: 0 !important; max-width: 44% !important; }
+  .filter-select { min-height: 32px !important; height: 32px !important; font-size: 11px !important; padding: 4px 24px 4px 8px !important; min-width: 0 !important; width: 100% !important; border-radius: 8px !important; background-position: right 8px center !important; }
+  .toggle-available { width: auto !important; flex: 0 0 auto !important; margin-left: auto !important; font-size: 0.66rem !important; gap: 5px !important; padding: 0 !important; white-space: nowrap !important; }
+  .toggle-ui { width: 34px !important; height: 20px !important; }
+  .toggle-ui::after { width: 14px !important; height: 14px !important; top: 3px !important; left: 3px !important; }
+  .toggle-available input:checked + .toggle-ui::after { transform: translateX(14px) !important; }
   .toggle-label { font-size: 0.66rem !important; }
+
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .product-card { padding: 6px !important; border-radius: 10px !important; }
+  .product-media { aspect-ratio: 1 / 1 !important; height: auto !important; margin-bottom: 5px !important; border-radius: 8px !important; }
+  .product-name { font-size: 0.66rem !important; min-height: 2.4em !important; line-height: 1.2 !important; }
+  .product-category { font-size: 0.48rem !important; margin-bottom: 2px !important; }
+  .product-unit { font-size: 0.56rem !important; }
+  .product-price { font-size: 0.72rem !important; }
+  .product-price-label { font-size: 0.5rem !important; }
+  .product-badge { font-size: 0.46rem !important; padding: 3px 5px !important; top: 4px !important; right: 4px !important; }
 }
+
 @media (max-width: 420px) {
-  .hero-card-inner { grid-template-columns: 52px 1fr !important; }
-  .hero-card-img { width: 52px !important; max-width: 52px !important; height: 52px !important; }
+  .hero h1 { font-size: 0.95rem !important; }
+  .hero-sub { font-size: 0.66rem !important; margin-bottom: 5px !important; }
+  .hero-card-inner { grid-template-columns: 48px 1fr !important; padding: 6px !important; }
+  .hero-card-img { width: 48px !important; max-width: 48px !important; height: 48px !important; }
+  .hero-card-title { font-size: 0.72rem !important; }
+  .hero-card-text { font-size: 0.6rem !important; }
+  .filter-wrap { flex-basis: 42% !important; width: 42% !important; max-width: 42% !important; }
+  .filter-select { font-size: 10px !important; }
+}
+
+@media (max-width: 360px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .hero-card-inner { grid-template-columns: 44px 1fr !important; }
+  .hero-card-img { width: 44px !important; max-width: 44px !important; height: 44px !important; }
 }
