@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulton Optom_2 - Mahsulotlar</title>
+  <meta name="description" content="Mahalliy oziq-ovqat do'koni. Un, yog', shakar, qahva va boshqa kundalik mahsulotlar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="lights-frame" aria-hidden="true">
+    <div class="garland garland-top" id="garland-top"></div>
+    <div class="garland garland-bottom" id="garland-bottom"></div>
+    <div class="garland garland-left" id="garland-left"></div>
+    <div class="garland garland-right" id="garland-right"></div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Bosh sahifa">
+        <span class="brand-icon">🛒</span>
+        <span class="brand-name">Sulton Optom_2</span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link active" href="index.html">Mahsulotlar</a>
+        <a class="nav-link nav-admin" href="admin.html">Admin panel</a>
+      </nav>
+    </div>
+    <div class="container festive-bar">
+      <button id="snow-toggle" class="festive-btn" type="button" aria-pressed="true">❄ Qor: Yoniq</button>
+      <button id="music-toggle" class="festive-btn" type="button" aria-pressed="false">🎵 Musiqa: O'chiq</button>
+      <span class="festive-note">✨ Bayramona kayfiyat — Sulton Optom_2</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Mahalliy do'koningiz</p>
+          <h1>Kerakli oziq-ovqatlar <span class="accent">bir joyda</span></h1>
+          <p class="hero-sub">Un, yog', shakar, qahva va boshqa kundalik mahsulotlarimiz bilan tanishing. Do'konimizga xush kelibsiz!</p>
+          <div class="hero-note">
+            <span class="note-dot"></span>
+            <span>Diqqat: sayt faqat tanishish uchun. Onlayn buyurtma mavjud emas.</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <img class="hero-card-img" src="images/bosh-sahifa.png" alt="Sulton Optom_2 do'koni">
+            <p class="hero-card-title">Har kuni yangi mahsulotlar</p>
+            <p class="hero-card-text">Sifatli mahsulotlar va qulay xizmat. Sizni kutamiz!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Katalog</p>
+            <h2 class="section-title">Mahsulotlar ro'yxati</h2>
+          </div>
+          <p class="section-sub" id="product-count">0 ta mahsulot</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </span>
+            <input type="text" id="search-input" class="search-input" placeholder="Mahsulot qidirish..." autocomplete="off">
+          </div>
+          <div class="filter-wrap">
+            <select id="category-filter" class="filter-select" aria-label="Kategoriya bo'yicha filter">
+              <option value="all">Barcha kategoriyalar</option>
+            </select>
+          </div>
+          <label class="toggle-available">
+            <input type="checkbox" id="only-available">
+            <span class="toggle-ui"></span>
+            <span class="toggle-label">Faqat borlari</span>
+          </label>
+        </div>
+
+        <div id="products-grid" class="products-grid">
+          <!-- Mahsulotlar JS orqali chiqadi -->
+        </div>
+
+        <div id="empty-state" class="empty-state" style="display:none;">
+          <div class="empty-icon">🔎</div>
+          <h3>Hech narsa topilmadi</h3>
+          <p>Qidiruv so'zingizni o'zgartirib ko'ring yoki boshqa kategoriyani tanlang.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info section section-muted">
+      <div class="container info-grid">
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <h3>Manzil</h3>
+          <p>Darital, BYD salon ro'parasi</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🕒</div>
+          <h3>Ish vaqti</h3>
+          <p>Har kuni: 08:30 - 19:00</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <h3>Aloqa</h3>
+          <p><a href="tel:+998938786011" style="color:inherit;font-weight:600;text-decoration:none;">+998 93 878 60 11</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year"></span> Sulton Optom_2. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/festive.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

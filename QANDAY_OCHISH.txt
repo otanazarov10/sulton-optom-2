@@ -1,0 +1,29 @@
+﻿Sulton Optom_2 saytini telefonda ochish:
+
+Eng oson usul (Wi-Fi orqali, kompyuter bilan bir tarmoqda):
+1. Kompyuterdagi papkani (Sulton-) oching.
+2. VS Code’da Live Server ishga tushiring (index.html ustida "Go Live").
+3. Telefonning brauzeriga kompyuterning IP manzilini kiriting:
+   http://10.253.186.124:5500/index.html
+   (Agar IP o'zgargan bo'lsa, kompyuterda ipconfig buyrug'i bilan tekshiring.)
+4. Telefondagi sayt to'liq moslashgan (responsive) ko'rinadi.
+
+ZIP orqali (internetsiz, to'g'ridan fayldan):
+ANDROID:
+1. ZIP faylni to'liq chiqarib oling (Extract).
+2. Chiqarilgan papkani oching.
+3. index.html faylini bosib, Chrome bilan oching.
+   (Agar tanlash chiqsa: Chrome / HTML Viewer tanlang)
+
+IPHONE (Safari):
+1. ZIP ni Files ilovasida oching.
+2. Papkani chiqarib oling (Extract).
+3. index.html ni bosing - Safari/Files ichida ochiladi.
+
+Muhim: index.html ni ZIP ichidan to'g'ridan bosmang, avval chiqarib oling.
+
+Eslatma: Men CSS’ni telefon ekraniga moslashtirdim:
+- kichik ekranlarda mahsulotlar 2 qator, 420px dan kichikda 1 qator;
+- header/nav, qidiruv va filter tugmalari kichraytirildi;
+- rasmlar to'g'ri nisbatda chiqadi, gorizontal scroll yo'q;
+- admin jadvali ham telefon ko'rinishiga mos.

@@ -1,0 +1,390 @@
+// Admin panel logikasi
+(function () {
+  // Login
+  const loginSection = document.getElementById('login-section');
+  const adminPanel = document.getElementById('admin-panel');
+  const loginForm = document.getElementById('login-form');
+  const loginUsername = document.getElementById('login-username');
+  const loginPassword = document.getElementById('login-password');
+  const loginError = document.getElementById('login-error');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  // Stats
+  const statTotal = document.getElementById('stat-total');
+  const statAvailable = document.getElementById('stat-available');
+  const statOut = document.getElementById('stat-out');
+  const statCats = document.getElementById('stat-cats');
+
+  // Form
+  const form = document.getElementById('product-form');
+  const formTitle = document.getElementById('form-title');
+  const productId = document.getElementById('product-id');
+  const nameInput = document.getElementById('product-name');
+  const priceInput = document.getElementById('product-price');
+  const unitInput = document.getElementById('product-unit');
+  const categoryInput = document.getElementById('product-category');
+  const imageInput = document.getElementById('product-image');
+  const availableInput = document.getElementById('product-available');
+  const formMessage = document.getElementById('form-message');
+  const cancelEditBtn = document.getElementById('cancel-edit-btn');
+  const categorySuggestions = document.getElementById('category-suggestions');
+
+  // Table
+  const tbody = document.getElementById('products-tbody');
+  const adminEmpty = document.getElementById('admin-empty');
+  const resetDataBtn = document.getElementById('reset-data-btn');
+
+  // Password
+  const passwordForm = document.getElementById('password-form');
+  const newPassword = document.getElementById('new-password');
+  const newPassword2 = document.getElementById('new-password2');
+  const passwordMessage = document.getElementById('password-message');
+
+  // Modal
+  const modal = document.getElementById('confirm-modal');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const confirmCancel = document.getElementById('confirm-cancel');
+  const confirmOk = document.getElementById('confirm-ok');
+  const confirmMessage = document.getElementById('confirm-message');
+  let confirmAction = null;
+
+  const yearEl = document.getElementById('footer-year');
+
+  let products = [];
+
+  function init() {
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    bindEvents();
+    if (isLoggedIn()) {
+      showPanel();
+    } else {
+      showLogin();
+    }
+  }
+
+  function bindEvents() {
+    loginForm.addEventListener('submit', handleLogin);
+    logoutBtn.addEventListener('click', handleLogout);
+    form.addEventListener('submit', handleSave);
+    cancelEditBtn.addEventListener('click', resetForm);
+    resetDataBtn.addEventListener('click', handleResetData);
+    passwordForm.addEventListener('submit', handlePasswordChange);
+
+    modalBackdrop.addEventListener('click', closeModal);
+    confirmCancel.addEventListener('click', closeModal);
+    confirmOk.addEventListener('click', function () {
+      if (typeof confirmAction === 'function') confirmAction();
+      closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+    });
+  }
+
+  /* ---------- Auth ---------- */
+  function showLogin() {
+    loginSection.style.display = 'block';
+    adminPanel.style.display = 'none';
+    loginUsername.value = '';
+    loginPassword.value = '';
+    hideMessage(loginError);
+  }
+
+  function showPanel() {
+    loginSection.style.display = 'none';
+    adminPanel.style.display = 'block';
+    products = loadProducts();
+    refreshUI();
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const user = (loginUsername.value || '').trim();
+    const pass = loginPassword.value;
+    if (user === getAdminUser() && pass === getAdminPassword()) {
+      setLoggedIn(true);
+      hideMessage(loginError);
+      showPanel();
+    } else {
+      showMessage(loginError, 'Login yoki parol noto\'g\'ri. Qayta urinib ko\'ring.', 'error');
+    }
+  }
+
+  function handleLogout() {
+    setLoggedIn(false);
+    resetForm();
+    showLogin();
+  }
+
+  /* ---------- UI ---------- */
+  function refreshUI() {
+    renderStats();
+    renderTable();
+    renderCategorySuggestions();
+  }
+
+  function renderStats() {
+    const total = products.length;
+    const available = products.filter(p => p.available).length;
+    const out = total - available;
+    const cats = new Set(products.map(p => (p.category || 'Boshqa').trim())).size;
+    statTotal.textContent = total;
+    statAvailable.textContent = available;
+    statOut.textContent = out;
+    statCats.textContent = cats;
+  }
+
+  function renderCategorySuggestions() {
+    const cats = Array.from(new Set(products.map(p => (p.category || '').trim()).filter(Boolean))).sort((a,b) => a.localeCompare(b, 'uz'));
+    categorySuggestions.innerHTML = cats.map(c => `<option value="${escapeAttr(c)}"></option>`).join('');
+  }
+
+  function renderTable() {
+    if (products.length === 0) {
+      tbody.innerHTML = '';
+      adminEmpty.style.display = 'block';
+      return;
+    }
+    adminEmpty.style.display = 'none';
+
+    // Sort: available first, then by name
+    const sorted = [...products].sort((a, b) => {
+      if (a.available !== b.available) return a.available ? -1 : 1;
+      return (a.name || '').localeCompare(b.name || '', 'uz');
+    });
+
+    tbody.innerHTML = sorted.map((p, idx) => {
+      const available = p.available === true;
+      const statusClass = available ? 'ok' : 'out';
+      const statusText = available ? 'Bor' : 'Qolmadi';
+      const toggleText = available ? 'Qolmadi' : 'Bor qilish';
+      const imgVal = (p.image || '').trim();
+      const isImg = /^(https?:\/\/|data:image\/|\.\/|images\/)/i.test(imgVal) || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(imgVal);
+      const icon = isImg
+        ? `<img src="${escapeAttr(imgVal)}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px;border:1px solid #e6e1da;background:#f7f4ef;" onerror="this.style.display='none'">`
+        : (imgVal ? escapeHtml(imgVal) + ' ' : '');
+      return `
+        <tr data-id="${p.id}">
+          <td class="num">${idx + 1}</td>
+          <td>
+            <span class="prod-name">${icon}${escapeHtml(p.name || '')}</span>
+            <span class="prod-meta">${escapeHtml(p.unit || '')}</span>
+          </td>
+          <td>${escapeHtml(p.category || '')}</td>
+          <td class="price-cell">${formatPrice(p.price)}</td>
+          <td><span class="status-pill ${statusClass}">${statusText}</span></td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="action-btn" data-action="toggle" data-id="${p.id}" title="Holatini o'zgartirish">${toggleText}</button>
+              <button type="button" class="action-btn edit" data-action="edit" data-id="${p.id}">Tahrirlash</button>
+              <button type="button" class="action-btn delete" data-action="delete" data-id="${p.id}">O'chirish</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    // Attach events
+    tbody.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', handleRowAction);
+    });
+  }
+
+  function handleRowAction(e) {
+    const btn = e.currentTarget;
+    const action = btn.getAttribute('data-action');
+    const id = Number(btn.getAttribute('data-id'));
+    const product = products.find(p => Number(p.id) === id);
+    if (!product) return;
+
+    if (action === 'toggle') {
+      product.available = !product.available;
+      saveProducts(products);
+      refreshUI();
+      showMessage(formMessage, `"${product.name}" holati yangilandi.`, 'success');
+      autoHideMessage(formMessage);
+    } else if (action === 'edit') {
+      startEdit(product);
+    } else if (action === 'delete') {
+      openConfirm(`"${product.name}" mahsulotini o'chirmoqchimisiz? Bu amalni qaytarib bo'lmaydi.`, function () {
+        products = products.filter(p => Number(p.id) !== id);
+        saveProducts(products);
+        if (String(productId.value) === String(id)) resetForm();
+        refreshUI();
+        showMessage(formMessage, 'Mahsulot o\'chirildi.', 'success');
+        autoHideMessage(formMessage);
+      });
+    }
+  }
+
+  /* ---------- Form ---------- */
+  function startEdit(product) {
+    formTitle.textContent = 'Mahsulotni tahrirlash';
+    productId.value = product.id;
+    nameInput.value = product.name || '';
+    priceInput.value = product.price ?? '';
+    unitInput.value = product.unit || '';
+    categoryInput.value = product.category || '';
+    imageInput.value = product.image || '';
+    availableInput.checked = !!product.available;
+    cancelEditBtn.style.display = 'inline-flex';
+    hideMessage(formMessage);
+    // Scroll form into view on small screens
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    nameInput.focus();
+  }
+
+  function resetForm() {
+    formTitle.textContent = 'Yangi mahsulot qo\'shish';
+    form.reset();
+    productId.value = '';
+    availableInput.checked = true;
+    cancelEditBtn.style.display = 'none';
+    hideMessage(formMessage);
+  }
+
+  function handleSave(e) {
+    e.preventDefault();
+    hideMessage(formMessage);
+
+    const name = nameInput.value.trim();
+    const price = Number(priceInput.value);
+    const unit = unitInput.value.trim();
+    const category = categoryInput.value.trim();
+    const image = imageInput.value.trim();
+    const available = availableInput.checked;
+
+    if (!name) {
+      showMessage(formMessage, 'Mahsulot nomini kiriting.', 'error');
+      nameInput.focus();
+      return;
+    }
+    if (!Number.isFinite(price) || price < 0) {
+      showMessage(formMessage, 'Narxni to\'g\'ri kiriting (0 yoki undan katta).', 'error');
+      priceInput.focus();
+      return;
+    }
+    if (!category) {
+      showMessage(formMessage, 'Kategoriyani kiriting.', 'error');
+      categoryInput.focus();
+      return;
+    }
+
+    const idVal = productId.value;
+    if (idVal) {
+      // Update
+      const idx = products.findIndex(p => String(p.id) === String(idVal));
+      if (idx === -1) {
+        showMessage(formMessage, 'Mahsulot topilmadi.', 'error');
+        return;
+      }
+      products[idx] = {
+        ...products[idx],
+        name,
+        price,
+        unit: unit || products[idx].unit || '',
+        category,
+        image: image || '📦',
+        available
+      };
+      saveProducts(products);
+      refreshUI();
+      showMessage(formMessage, 'Mahsulot yangilandi.', 'success');
+      // keep form in edit? no, reset
+      const savedName = name;
+      resetForm();
+      showMessage(formMessage, `"${savedName}" yangilandi.`, 'success');
+      autoHideMessage(formMessage);
+    } else {
+      // Create
+      const newProduct = {
+        id: nextId(products),
+        name,
+        price,
+        unit: unit || 'dona',
+        category,
+        image: image || '📦',
+        available
+      };
+      products.push(newProduct);
+      saveProducts(products);
+      refreshUI();
+      resetForm();
+      showMessage(formMessage, `"${newProduct.name}" qo'shildi.`, 'success');
+      autoHideMessage(formMessage);
+    }
+  }
+
+  function handleResetData() {
+    openConfirm('Barcha mahsulotlar boshlang\'ich holatga qaytariladi. Qo\'shgan/o\'zgartirganlaringiz yo\'qoladi. Davom etasizmi?', function () {
+      products = [...DEFAULT_PRODUCTS];
+      saveProducts(products);
+      resetForm();
+      refreshUI();
+      showMessage(formMessage, 'Boshlang\'ich ma\'lumotlar qaytarildi.', 'success');
+      autoHideMessage(formMessage);
+    });
+  }
+
+  /* ---------- Password ---------- */
+  function handlePasswordChange(e) {
+    e.preventDefault();
+    hideMessage(passwordMessage);
+    const p1 = newPassword.value;
+    const p2 = newPassword2.value;
+    if (!p1 || p1.length < 4) {
+      showMessage(passwordMessage, 'Parol kamida 4 ta belgidan iborat bo\'lishi kerak.', 'error');
+      return;
+    }
+    if (p1 !== p2) {
+      showMessage(passwordMessage, 'Parollar mos kelmadi.', 'error');
+      return;
+    }
+    setAdminPassword(p1);
+    newPassword.value = '';
+    newPassword2.value = '';
+    showMessage(passwordMessage, 'Parol muvaffaqiyatli yangilandi.', 'success');
+    autoHideMessage(passwordMessage);
+  }
+
+  /* ---------- Modal ---------- */
+  function openConfirm(message, onOk) {
+    confirmMessage.textContent = message;
+    confirmAction = onOk;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    confirmOk.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    confirmAction = null;
+  }
+
+  /* ---------- Helpers ---------- */
+  function showMessage(el, text, type) {
+    el.textContent = text;
+    el.className = 'form-message show ' + (type || '');
+  }
+  function hideMessage(el) {
+    el.textContent = '';
+    el.className = 'form-message';
+  }
+  function autoHideMessage(el) {
+    setTimeout(() => { hideMessage(el); }, 3500);
+  }
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/`/g, '&#096;');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

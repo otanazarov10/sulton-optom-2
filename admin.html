@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin panel - Sulton Optom_2</title>
+  <meta name="description" content="Sulton Optom_2 admin paneli - mahsulotlarni boshqarish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Bosh sahifa">
+        <span class="brand-icon">🛒</span>
+        <span class="brand-name">Sulton Optom_2</span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Mahsulotlar</a>
+        <a class="nav-link nav-admin active" href="admin.html">Admin panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+
+      <!-- LOGIN -->
+      <section id="login-section" class="login-wrap">
+        <div class="login-card">
+          <div class="login-icon">🔐</div>
+          <h2>Admin kirish</h2>
+          <p class="login-desc">Mahsulotlarni boshqarish uchun parolni kiriting.</p>
+          <form id="login-form" class="form" novalidate>
+            <div class="field">
+              <label for="login-username">Login</label>
+              <input type="text" id="login-username" name="username" placeholder="Loginni kiriting" autocomplete="username" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Parol</label>
+              <input type="password" id="login-password" name="password" placeholder="Parolni kiriting" autocomplete="current-password" required>
+            </div>
+            <p id="login-error" class="form-message error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ADMIN PANEL -->
+      <section id="admin-panel" class="admin-panel" style="display:none;">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Boshqaruv</p>
+            <h1 class="page-title">Admin panel</h1>
+            <p class="page-sub">Mahsulot qo'shing, narxini o'zgartiring yoki "qolmadi" deb belgilang.</p>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-ghost">Chiqish</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Jami mahsulot</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+          <div class="stat-card stat-ok">
+            <span class="stat-label">Mavjud</span>
+            <span class="stat-value" id="stat-available">0</span>
+          </div>
+          <div class="stat-card stat-warn">
+            <span class="stat-label">Qolmagan</span>
+            <span class="stat-value" id="stat-out">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Kategoriyalar</span>
+            <span class="stat-value" id="stat-cats">0</span>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- FORM -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title" id="form-title">Yangi mahsulot qo'shish</h2>
+              <p class="panel-sub">Barcha maydonlarni to'ldiring.</p>
+            </div>
+            <form id="product-form" class="form" novalidate>
+              <input type="hidden" id="product-id">
+
+              <div class="field">
+                <label for="product-name">Mahsulot nomi <span class="req">*</span></label>
+                <input type="text" id="product-name" placeholder="Masalan: Un (1 kg)" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="product-price">Narxi (so'm) <span class="req">*</span></label>
+                  <input type="number" id="product-price" placeholder="9000" min="0" step="100" required>
+                </div>
+                <div class="field">
+                  <label for="product-unit">O'lchov</label>
+                  <input type="text" id="product-unit" placeholder="1 kg / 1 L / dona">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="product-category">Kategoriya <span class="req">*</span></label>
+                  <input type="text" id="product-category" placeholder="Masalan: Yog'lar" list="category-suggestions" required>
+                  <datalist id="category-suggestions"></datalist>
+                </div>
+                <div class="field">
+                  <label for="product-image">Rasm yoki emoji</label>
+                  <input type="text" id="product-image" placeholder="Masalan: 🌻 yoki images/un.jpg yoki https://...">
+                  <span class="field-hint">Rasm qo'yish uchun rasm manzilini (URL) yoki <code>images/nom.jpg</code> yozing. Bo'sh qolsa emoji ko'rsatiladi.</span>
+                </div>
+              </div>
+
+              <div class="field field-check">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="product-available" checked>
+                  <span>Mahsulot mavjud (bor)</span>
+                </label>
+              </div>
+
+              <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="save-btn">Saqlash</button>
+                <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display:none;">Bekor qilish</button>
+              </div>
+            </form>
+
+            <div class="panel-divider"></div>
+
+            <div class="password-box">
+              <h3 class="subsection-title">Parolni o'zgartirish</h3>
+              <p class="panel-sub" style="margin-bottom:14px;">Admin parolini yangilang.</p>
+              <form id="password-form" class="form" novalidate>
+                <div class="field">
+                  <label for="new-password">Yangi parol</label>
+                  <input type="password" id="new-password" placeholder="Kamida 4 ta belgi" minlength="4" autocomplete="new-password">
+                </div>
+                <div class="field">
+                  <label for="new-password2">Parolni tasdiqlang</label>
+                  <input type="password" id="new-password2" placeholder="Qayta kiriting" minlength="4" autocomplete="new-password">
+                </div>
+                <p id="password-message" class="form-message" role="alert" aria-live="polite"></p>
+                <button type="submit" class="btn btn-secondary">Parolni yangilash</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- TABLE -->
+          <div class="panel panel-table">
+            <div class="panel-header panel-header-row">
+              <div>
+                <h2 class="panel-title">Mahsulotlar ro'yxati</h2>
+                <p class="panel-sub">Tahrirlash yoki o'chirish uchun tugmalardan foydalaning.</p>
+              </div>
+              <div class="panel-header-actions">
+                <button type="button" id="reset-data-btn" class="btn btn-danger btn-sm" title="Boshlang'ich ma'lumotlarni qaytarish">Tiklash</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Mahsulot</th>
+                    <th>Kategoriya</th>
+                    <th>Narxi</th>
+                    <th>Holati</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody">
+                  <!-- JS orqali -->
+                </tbody>
+              </table>
+              <div id="admin-empty" class="table-empty" style="display:none;">Hozircha mahsulot yo'q. Chap tomondagi formadan qo'shing.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year"></span> Sulton Optom_2. Admin panel.</p>
+      <p class="footer-note">Ma'lumotlar brauzeringizda (localStorage) saqlanadi.</p>
+    </div>
+  </footer>
+
+  <!-- Confirm modal -->
+  <div id="confirm-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h3 id="confirm-title">Tasdiqlash</h3>
+      <p id="confirm-message">Ishonchingiz komilmi?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">Bekor qilish</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">Ha, o'chirish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
