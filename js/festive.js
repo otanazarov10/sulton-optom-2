@@ -77,7 +77,7 @@
     var snowBtn = document.getElementById('snow-toggle');
     function setSnow(on){
       snowOn = !!on;
-      if(snowBtn){ snowBtn.textContent = snowOn ? '❄ Qor: Yoniq' : '❄ Qor: O\'chiq'; snowBtn.setAttribute('aria-pressed', snowOn ? 'true':'false'); }
+      if(snowBtn){ snowBtn.textContent = snowOn ? '?? Qor: Yoniq' : '?? Qor: O\'chiq'; snowBtn.setAttribute('aria-pressed', snowOn ? 'true':'false'); }
       if(canvas) canvas.style.display = snowOn ? 'block' : 'none';
     }
     if(snowBtn) snowBtn.addEventListener('click', function(){ setSnow(!snowOn); });
@@ -132,7 +132,7 @@
     }
     function setMusic(on){
       musicOn = !!on;
-      if(musicBtn){ musicBtn.textContent = musicOn ? '🎵 Musiqa: Yoniq' : '🎵 Musiqa: O\'chiq'; musicBtn.setAttribute('aria-pressed', musicOn ? 'true':'false'); }
+      if(musicBtn){ musicBtn.textContent = musicOn ? '?? Musiqa: Yoniq' : '?? Musiqa: O\'chiq'; musicBtn.setAttribute('aria-pressed', musicOn ? 'true':'false'); }
       if(musicOn) startMusic(); else stopMusic();
     }
     if(musicBtn) {
