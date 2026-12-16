@@ -1,4 +1,6 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
+const DATA_VERSION = "v6";
+const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   // Choy va ziravor choylar
   { id: 1, name: "Ko'k choy — Exclusive №110", price: 0, unit: "1 dona", category: "Choy va ziravorlar", available: true, image: "images/choy-exclusive-110.png" },
@@ -238,6 +240,12 @@ function stripWeights(products) {
 }
 
 function loadProducts() {
+  // Yangi ma'lumotlar GitHub'ga yuklansa, eski saqlanib qolgan nusxa o'chiriladi
+  if (location.pathname.indexOf('admin') === -1 &&
+      localStorage.getItem(DATA_VERSION_KEY) !== DATA_VERSION) {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
+  }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     let parsed;
