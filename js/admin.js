@@ -209,6 +209,7 @@
     if (action === 'toggle') {
       product.available = !product.available;
       saveProducts(products);
+      autoPublish();
       refreshUI();
       showMessage(formMessage, `"${product.name}" holati yangilandi.`, 'success');
       autoHideMessage(formMessage);
@@ -218,6 +219,7 @@
       openConfirm(`"${product.name}" mahsulotini o'chirmoqchimisiz? Bu amalni qaytarib bo'lmaydi.`, function () {
         products = products.filter(p => Number(p.id) !== id);
         saveProducts(products);
+        autoPublish();
         if (String(productId.value) === String(id)) resetForm();
         refreshUI();
         showMessage(formMessage, 'Mahsulot o\'chirildi.', 'success');
@@ -297,6 +299,7 @@
         available
       };
       saveProducts(products);
+      autoPublish();
       refreshUI();
       showMessage(formMessage, 'Mahsulot yangilandi.', 'success');
       // keep form in edit? no, reset
@@ -317,6 +320,7 @@
       };
       products.push(newProduct);
       saveProducts(products);
+      autoPublish();
       refreshUI();
       resetForm();
       showMessage(formMessage, `"${newProduct.name}" qo'shildi.`, 'success');
@@ -328,6 +332,7 @@
     openConfirm('Barcha mahsulotlar boshlang\'ich holatga qaytariladi. Qo\'shgan/o\'zgartirganlaringiz yo\'qoladi. Davom etasizmi?', function () {
       products = [...DEFAULT_PRODUCTS];
       saveProducts(products);
+      autoPublish();
       resetForm();
       refreshUI();
       showMessage(formMessage, 'Boshlang\'ich ma\'lumotlar qaytarildi.', 'success');
@@ -416,15 +421,21 @@
       throw new Error('Yuklash xatosi ' + res.status + (detail ? ': ' + detail : ''));
     }
   }
-  async function publishToGithub() {
+  function autoPublish() {
+    if (!localStorage.getItem('oziq_github_token')) return;
+    publishToGithub(true);
+  }
+  async function publishToGithub(silent) {
     hideMessage(syncMessage);
     const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
     if (!token) {
-      showMessage(syncMessage, 'Avval GitHub token kiriting: github.com/settings/tokens', 'error');
+      if (!silent) showMessage(syncMessage, 'Avval GitHub token kiriting: github.com/settings/tokens', 'error');
       return;
     }
-    syncBtn.disabled = true;
-    showMessage(syncMessage, 'Yuklanmoqda...', 'success');
+    if (!silent) {
+      syncBtn.disabled = true;
+      showMessage(syncMessage, 'Yuklanmoqda...', 'success');
+    }
     try {
       const version = 'v' + Date.now();
       const apiBase = 'https://api.github.com/repos/otanazarov10/sulton-optom-2/contents/';
@@ -457,11 +468,18 @@
 
       localStorage.setItem('oziq_github_token', token);
       try { localStorage.setItem(DATA_VERSION_KEY, version); } catch (e) {}
-      showMessage(syncMessage, 'Tayyor! Hamma yangi ma\'lumotni ko\'radi.', 'success');
+      if (silent) {
+        showMessage(formMessage, 'Hammaga yuklandi ✅', 'success');
+        autoHideMessage(formMessage);
+      } else {
+        showMessage(syncMessage, 'Tayyor! Hamma yangi ma\'lumotni ko\'radi.', 'success');
+      }
     } catch (err) {
-      showMessage(syncMessage, 'Xatolik: ' + (err && err.message ? err.message : String(err)), 'error');
+      const msg = 'Xatolik: ' + (err && err.message ? err.message : String(err));
+      if (silent) showMessage(formMessage, msg, 'error');
+      else showMessage(syncMessage, msg, 'error');
     } finally {
-      syncBtn.disabled = false;
+      if (!silent) syncBtn.disabled = false;
     }
   }
 
