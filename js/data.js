@@ -91,8 +91,6 @@ const DEFAULT_PRODUCTS = [
   { id: 81, name: "Tuz — Илецкая (Руссоль)", price: 0, unit: "1 dona", category: "Tuz va pishiriq", available: true, image: "images/tuz-russol.png" },
   { id: 85, name: "Xamirturush — Fariman", price: 0, unit: "1 dona", category: "Tuz va pishiriq", available: true, image: "images/xamirturush-fariman.png" },
   // Ichimliklar
-  { id: 87, name: "Ichimlik — Coca-Cola", price: 0, unit: "1 dona", category: "Ichimliklar", available: true, image: "images/mahsulot-173034.png" },
-  { id: 88, name: "Sarg'ish suyuqlik (ichimlik)", price: 0, unit: "1 dona", category: "Ichimliklar", available: true, image: "images/mahsulot-173004.png" },
 
   // Ro'zg'or va gigiyena
   { id: 89, name: "Kir yuvish kukuni — Aprel", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "images/kir-yuvish-aprel.png" },
