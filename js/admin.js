@@ -34,6 +34,11 @@
   const adminEmpty = document.getElementById('admin-empty');
   const resetDataBtn = document.getElementById('reset-data-btn');
 
+  // GitHub sync
+  const syncBtn = document.getElementById('sync-btn');
+  const githubToken = document.getElementById('github-token');
+  const syncMessage = document.getElementById('sync-message');
+
   // Password
   const passwordForm = document.getElementById('password-form');
   const newPassword = document.getElementById('new-password');
@@ -69,6 +74,10 @@
     cancelEditBtn.addEventListener('click', resetForm);
     resetDataBtn.addEventListener('click', handleResetData);
     passwordForm.addEventListener('submit', handlePasswordChange);
+    if (syncBtn) syncBtn.addEventListener('click', publishToGithub);
+    if (githubToken) {
+      githubToken.value = localStorage.getItem('oziq_github_token') || '';
+    }
 
     modalBackdrop.addEventListener('click', closeModal);
     confirmCancel.addEventListener('click', closeModal);
@@ -384,6 +393,76 @@
   }
   function escapeAttr(str) {
     return escapeHtml(str).replace(/`/g, '&#096;');
+  }
+
+  /* ---------- GitHub publish ---------- */
+  function decodeBase64Utf8(b64) {
+    return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ''))));
+  }
+  function encodeBase64Utf8(text) {
+    return btoa(unescape(encodeURIComponent(text)));
+  }
+  async function putGithubFile(url, headers, sha, text, message, version) {
+    const body = {
+      message: message,
+      content: encodeBase64Utf8(text),
+      sha: sha,
+      branch: 'main'
+    };
+    const res = await fetch(url, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+    if (!res.ok) {
+      let detail = '';
+      try { const j = await res.json(); detail = j.message || ''; } catch (e) {}
+      throw new Error('Yuklash xatosi ' + res.status + (detail ? ': ' + detail : ''));
+    }
+  }
+  async function publishToGithub() {
+    hideMessage(syncMessage);
+    const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
+    if (!token) {
+      showMessage(syncMessage, 'Avval GitHub token kiriting: github.com/settings/tokens', 'error');
+      return;
+    }
+    syncBtn.disabled = true;
+    showMessage(syncMessage, 'Yuklanmoqda...', 'success');
+    try {
+      const version = 'v' + Date.now();
+      const apiBase = 'https://api.github.com/repos/otanazarov10/sulton-optom-2/contents/';
+      const headers = {
+        'Authorization': 'token ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      const dataRes = await fetch(apiBase + 'js/data.js', { headers: headers });
+      if (!dataRes.ok) throw new Error('js/data.js o\'qilmadi — token noto\'g\'ri bo\'lishi mumkin');
+      const dataInfo = await dataRes.json();
+      let source = decodeBase64Utf8(dataInfo.content);
+
+      const arrayRe = /const\s+DEFAULT_PRODUCTS\s*=\s*\[[\s\S]*?\n\];/;
+      if (!arrayRe.test(source)) throw new Error('DEFAULT_PRODUCTS topilmadi');
+      const pretty = products.map(function (p) { return '  ' + JSON.stringify(p); }).join(',\n');
+      source = source.replace(arrayRe, function () { return 'const DEFAULT_PRODUCTS = [\n' + pretty + '\n];'; });
+      source = source.replace(/const\s+DATA_VERSION\s*=\s*"[^"]*";/, function () {
+        return 'const DATA_VERSION = "' + version + '";';
+      });
+
+      const htmlRes = await fetch(apiBase + 'index.html', { headers: headers });
+      if (!htmlRes.ok) throw new Error('index.html o\'qilmadi');
+      const htmlInfo = await htmlRes.json();
+      const html = decodeBase64Utf8(htmlInfo.content).replace(/(\?v=)[^"']*/g, '$1' + version);
+
+      await putGithubFile(apiBase + 'js/data.js', headers, dataInfo.sha, source, version + ' admin update', version);
+      await putGithubFile(apiBase + 'index.html', headers, htmlInfo.sha, html, version + ' cache bust', version);
+
+      localStorage.setItem('oziq_github_token', token);
+      try { localStorage.setItem(DATA_VERSION_KEY, version); } catch (e) {}
+      showMessage(syncMessage, 'Tayyor! Hamma yangi ma\'lumotni ko\'radi.', 'success');
+    } catch (err) {
+      showMessage(syncMessage, 'Xatolik: ' + (err && err.message ? err.message : String(err)), 'error');
+    } finally {
+      syncBtn.disabled = false;
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);
