@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525068364";
+const DATA_VERSION = "v1797525076436";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -35,7 +35,6 @@ const DEFAULT_PRODUCTS = [
   {"id":36,"name":"Bug'doy uni — Makfa","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-makfa.png"},
   {"id":106,"name":"kemmi - premium","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-premium.png"},
   {"id":37,"name":"Makaron — Imperia","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-imperia.png"},
-  {"id":38,"name":"Spagetti va makaron","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-assorti.png"},
   {"id":110,"name":"Vermishel (makaron)","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/vermishel.png"},
   {"id":111,"name":"Makaron — Makfa","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-makfa.png"},
   {"id":42,"name":"Grechka","price":0,"unit":"1 kg","category":"Makaron va don","available":true,"image":"images/grechka.png"},
