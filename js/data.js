@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797524213541";
+const DATA_VERSION = "v1797524239525";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -35,7 +35,6 @@ const DEFAULT_PRODUCTS = [
   {"id":36,"name":"Bug'doy uni — Makfa","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-makfa.png"},
   {"id":106,"name":"Un — Premium","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-premium.png"},
   {"id":37,"name":"Makaron — Imperia","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-imperia.png"},
-  {"id":38,"name":"Spagetti va makaron","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-assorti.png"},
   {"id":110,"name":"Vermishel (makaron)","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/vermishel.png"},
   {"id":111,"name":"Makaron — Makfa","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-makfa.png"},
   {"id":42,"name":"Grechka","price":0,"unit":"1 kg","category":"Makaron va don","available":true,"image":"images/grechka.png"},
@@ -46,7 +45,7 @@ const DEFAULT_PRODUCTS = [
   {"id":57,"name":"Margarin — Nonna","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nonna.png"},
   {"id":58,"name":"Margarin — Miltér","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-milter.png"},
   {"id":59,"name":"Margarin — Домашнее застолье","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-domashnee-zastolye.png"},
-  {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-slivochye-luga.png"},
+  {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/admin-1797524237610.png"},
   {"id":107,"name":"Margarin — Nobel","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nobel.png"},
   {"id":108,"name":"Margarin — Затея","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-zateya.png"},
   {"id":109,"name":"Margarin — Jocko","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-jocko.png"},
