@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525222777";
+const DATA_VERSION = "v1797525240500";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -72,7 +72,7 @@ const DEFAULT_PRODUCTS = [
   {"id":119,"name":"Mahsulot - gugurt jeep","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103312.png"},
   {"id":120,"name":"Mahsulot - taglik chikako","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103345.png"},
   {"id":121,"name":"Mahsulot (yangi rasm)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-upload-50f3757a.png"},
-  {"id":122,"name":"Mahsulot (rasm 103225 / ECO)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-eco-103225.png"},
+  {"id":122,"name":"Mahsulot - bavi","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-eco-103225.png"},
   {"id":80,"name":"Yodlangan tuz — Saodat","price":0,"unit":"1 dona","category":"Tuz va pishiriq","available":true,"image":"images/tuz-saodat.png"},
   {"id":81,"name":"Tuz — Илецкая (Руссоль)","price":0,"unit":"1 dona","category":"Tuz va pishiriq","available":true,"image":"images/tuz-russol.png"},
   {"id":85,"name":"Xamirturush — Fariman","price":0,"unit":"1 dona","category":"Tuz va pishiriq","available":true,"image":"images/xamirturush-fariman.png"},
