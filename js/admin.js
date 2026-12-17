@@ -24,6 +24,7 @@
   const unitInput = document.getElementById('product-unit');
   const categoryInput = document.getElementById('product-category');
   const imageInput = document.getElementById('product-image');
+  const imageFileInput = document.getElementById('product-image-file');
   const availableInput = document.getElementById('product-available');
   const formMessage = document.getElementById('form-message');
   const cancelEditBtn = document.getElementById('cancel-edit-btn');
@@ -248,13 +249,14 @@
   function resetForm() {
     formTitle.textContent = 'Yangi mahsulot qo\'shish';
     form.reset();
+    if (imageFileInput) imageFileInput.value = '';
     productId.value = '';
     availableInput.checked = true;
     cancelEditBtn.style.display = 'none';
     hideMessage(formMessage);
   }
 
-  function handleSave(e) {
+  async function handleSave(e) {
     e.preventDefault();
     hideMessage(formMessage);
 
@@ -262,7 +264,7 @@
     const price = Number(priceInput.value);
     const unit = unitInput.value.trim();
     const category = categoryInput.value.trim();
-    const image = imageInput.value.trim();
+    let image = imageInput.value.trim();
     const available = availableInput.checked;
 
     if (!name) {
@@ -279,6 +281,20 @@
       showMessage(formMessage, 'Kategoriyani kiriting.', 'error');
       categoryInput.focus();
       return;
+    }
+
+    if (imageFileInput && imageFileInput.files && imageFileInput.files[0]) {
+      const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
+      if (!token) {
+        showMessage(formMessage, 'Rasm yuklash uchun GitHub token kiriting.', 'error');
+        return;
+      }
+      try {
+        image = await uploadImageToGithub(imageFileInput.files[0], token);
+      } catch (err) {
+        showMessage(formMessage, 'Rasm yuklanmadi: ' + (err && err.message ? err.message : String(err)), 'error');
+        return;
+      }
     }
 
     const idVal = productId.value;
@@ -398,6 +414,41 @@
   }
   function escapeAttr(str) {
     return escapeHtml(str).replace(/`/g, '&#096;');
+  }
+
+  /* ---------- GitHub image upload ---------- */
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const res = String(reader.result);
+        const comma = res.indexOf(',');
+        resolve(comma >= 0 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = function () { reject(new Error('Rasm o\'qilmadi')); };
+      reader.readAsDataURL(file);
+    });
+  }
+  async function uploadImageToGithub(file, token) {
+    const rawExt = (file.name || '').split('.').pop() || 'png';
+    const ext = rawExt.toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
+    const name = 'admin-' + Date.now() + '.' + ext;
+    const content = await fileToBase64(file);
+    const res = await fetch('https://api.github.com/repos/otanazarov10/sulton-optom-2/contents/images/' + name, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'token ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message: 'Admin image: ' + name, content: content, branch: 'main' })
+    });
+    if (!res.ok) {
+      let detail = '';
+      try { detail = (await res.json()).message || ''; } catch (e) {}
+      throw new Error('GitHub ' + res.status + (detail ? ': ' + detail : ''));
+    }
+    return 'images/' + name;
   }
 
   /* ---------- GitHub publish ---------- */
