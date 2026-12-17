@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525123848";
+const DATA_VERSION = "v1797525147946";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -65,7 +65,7 @@ const DEFAULT_PRODUCTS = [
   {"id":79,"name":"Konserva — REAL","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/konserva-baltika.png"},
   {"id":112,"name":"Mahsulot - kanserva","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/tuxum-hamkorlik.png"},
   {"id":114,"name":"Mahsulot - novot","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101305.png"},
-  {"id":115,"name":"Mahsulot (rasm 101328)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
+  {"id":115,"name":"Mahsulot - gloripan xamirturush","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
   {"id":116,"name":"Mahsulot (rasm 102749)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-102749.png"},
   {"id":117,"name":"Mahsulot (rasm 103048)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
   {"id":118,"name":"Mahsulot (rasm 103154)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
