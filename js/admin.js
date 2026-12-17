@@ -74,7 +74,7 @@
     cancelEditBtn.addEventListener('click', resetForm);
     resetDataBtn.addEventListener('click', handleResetData);
     passwordForm.addEventListener('submit', handlePasswordChange);
-    if (syncBtn) syncBtn.addEventListener('click', publishToGithub);
+    if (syncBtn) syncBtn.addEventListener('click', function () { publishToGithub(false); });
     if (githubToken) {
       githubToken.value = localStorage.getItem('oziq_github_token') || '';
     }
@@ -426,6 +426,7 @@
     publishToGithub(true);
   }
   async function publishToGithub(silent) {
+    if (silent && typeof silent.preventDefault === 'function') silent = false;
     hideMessage(syncMessage);
     const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
     if (!token) {
