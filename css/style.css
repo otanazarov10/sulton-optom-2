@@ -1661,6 +1661,8 @@ body::before {
   .product-price { font-size: 0.72rem !important; }
 }
 
+.festive-icon-btn { min-width: 40px; text-align: center; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
