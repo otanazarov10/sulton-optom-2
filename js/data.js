@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525423289";
+const DATA_VERSION = "v1797525461245";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -44,7 +44,7 @@ const DEFAULT_PRODUCTS = [
   {"id":57,"name":"Margarin — zaloto polen","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nonna.png"},
   {"id":58,"name":"Margarin — Miltér","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-milter.png"},
   {"id":59,"name":"Margarin — Домашнее застолье","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-domashnee-zastolye.png"},
-  {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-slivochye-luga.png"},
+  {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/admin-1797525458370.png"},
   {"id":107,"name":"Margarin — yantar","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nobel.png"},
   {"id":108,"name":"Margarin — Затея","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-zateya.png"},
   {"id":109,"name":"Margarin — Jocko","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-jocko.png"},
