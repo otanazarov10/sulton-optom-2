@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797524796576";
+const DATA_VERSION = "v1797524814146";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -67,7 +67,7 @@ const DEFAULT_PRODUCTS = [
   {"id":115,"name":"Gloripan - xamirturush","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
   {"id":116,"name":"Mahsulot - suyuq sovun","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-102749.png"},
   {"id":117,"name":"Mahsulot - kir sovun 72%","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
-  {"id":118,"name":"Mahsulot (rasm 103154)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
+  {"id":118,"name":"Mahsulot - oq sovun 72%","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
   {"id":119,"name":"Mahsulot (rasm 103312)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103312.png"},
   {"id":120,"name":"Taglik - chikako","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103345.png"},
   {"id":121,"name":"Mahsulot (yangi rasm)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-upload-50f3757a.png"},
