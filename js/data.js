@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525163373";
+const DATA_VERSION = "v1797525206146";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -67,7 +67,7 @@ const DEFAULT_PRODUCTS = [
   {"id":114,"name":"Mahsulot - novot","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101305.png"},
   {"id":115,"name":"Mahsulot - gloripan xamirturush","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
   {"id":116,"name":"Mahsulot - gel","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-102749.png"},
-  {"id":117,"name":"Mahsulot (rasm 103048)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
+  {"id":117,"name":"Mahsulot - kir sovun 72%","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
   {"id":118,"name":"Mahsulot (rasm 103154)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
   {"id":119,"name":"Mahsulot - gugurt jeep","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103312.png"},
   {"id":120,"name":"Mahsulot - taglik chikako","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103345.png"},
