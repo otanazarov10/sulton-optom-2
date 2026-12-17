@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797524814146";
+const DATA_VERSION = "v1797525002184";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -31,21 +31,23 @@ const DEFAULT_PRODUCTS = [
   {"id":31,"name":"Un — Oynur","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-oynur.png"},
   {"id":32,"name":"Un — Oltin Boshoq","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-oltin-boshoq.png"},
   {"id":33,"name":"Un — Urganch","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-urganch.png"},
+  {"id":35,"name":"Un — Восточная мука","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-vostochnaya.png"},
   {"id":36,"name":"Bug'doy uni — Makfa","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-makfa.png"},
-  {"id":106,"name":"Un — Premium","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-premium.png"},
+  {"id":106,"name":"kemmi - premium","price":0,"unit":"1 qop","category":"Un","available":true,"image":"images/un-premium.png"},
   {"id":37,"name":"Makaron — Imperia","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-imperia.png"},
+  {"id":38,"name":"Spagetti va makaron","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-assorti.png"},
   {"id":110,"name":"Vermishel (makaron)","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/vermishel.png"},
   {"id":111,"name":"Makaron — Makfa","price":0,"unit":"1 dona","category":"Makaron va don","available":true,"image":"images/makaron-makfa.png"},
   {"id":42,"name":"Grechka","price":0,"unit":"1 kg","category":"Makaron va don","available":true,"image":"images/grechka.png"},
   {"id":43,"name":"Mosh","price":0,"unit":"1 kg","category":"Makaron va don","available":true,"image":"images/mosh.png"},
   {"id":44,"name":"Shakar","price":0,"unit":"1 kg","category":"Makaron va don","available":true,"image":"images/shakar-xorazm.png"},
-  {"id":50,"name":"mahsulot - novot","price":0,"unit":"1 L","category":"Yog' va margarin","available":true,"image":"images/video-mahsulot.png"},
+  {"id":50,"name":"To'q rangli yog'","price":0,"unit":"1 L","category":"Yog' va margarin","available":true,"image":"images/video-mahsulot.png"},
   {"id":56,"name":"Margarin — Щедрое лето","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-shedroe-leto.png"},
-  {"id":57,"name":"Margarin — zoloto' polen","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nonna.png"},
+  {"id":57,"name":"Margarin — Nonna","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nonna.png"},
   {"id":58,"name":"Margarin — Miltér","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-milter.png"},
   {"id":59,"name":"Margarin — Домашнее застолье","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-domashnee-zastolye.png"},
-  {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/admin-1797524237610.png"},
-  {"id":107,"name":"Margarin — yantar","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nobel.png"},
+  {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-slivochye-luga.png"},
+  {"id":107,"name":"Margarin — Nobel","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nobel.png"},
   {"id":108,"name":"Margarin — Затея","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-zateya.png"},
   {"id":109,"name":"Margarin — Jocko","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-jocko.png"},
   {"id":61,"name":"Shokoladli pasta — Chococream","price":0,"unit":"1 dona","category":"Shirinliklar","available":true,"image":"images/shokolad-chococream.png"},
@@ -62,16 +64,17 @@ const DEFAULT_PRODUCTS = [
   {"id":74,"name":"Mayda makkajo'xori — Mikado","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/makka-mikado.png"},
   {"id":75,"name":"Yashil no'xat — Naturella","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/noxat-goroshek.png"},
   {"id":79,"name":"Konserva — REAL","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/konserva-baltika.png"},
-  {"id":112,"name":"Mahsulot - kanserva","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/tuxum-hamkorlik.png"},
-  {"id":114,"name":"Mahsulot - uksus","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101305.png"},
-  {"id":115,"name":"Gloripan - xamirturush","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
-  {"id":116,"name":"Mahsulot - suyuq sovun","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-102749.png"},
-  {"id":117,"name":"Mahsulot - kir sovun 72%","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
-  {"id":118,"name":"Mahsulot - oq sovun 72%","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
+  {"id":112,"name":"Tuxum","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/tuxum-hamkorlik.png"},
+  {"id":113,"name":"Mahsulot (rasm 101211)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101211.png"},
+  {"id":114,"name":"Mahsulot (rasm 101305)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101305.png"},
+  {"id":115,"name":"Mahsulot (rasm 101328)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
+  {"id":116,"name":"Mahsulot (rasm 102749)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-102749.png"},
+  {"id":117,"name":"Mahsulot (rasm 103048)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
+  {"id":118,"name":"Mahsulot (rasm 103154)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
   {"id":119,"name":"Mahsulot (rasm 103312)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103312.png"},
-  {"id":120,"name":"Taglik - chikako","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103345.png"},
+  {"id":120,"name":"Mahsulot (rasm 103345)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103345.png"},
   {"id":121,"name":"Mahsulot (yangi rasm)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-upload-50f3757a.png"},
-  {"id":122,"name":"Mahsulot - bavi","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-eco-103225.png"},
+  {"id":122,"name":"Mahsulot (rasm 103225 / ECO)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-eco-103225.png"},
   {"id":80,"name":"Yodlangan tuz — Saodat","price":0,"unit":"1 dona","category":"Tuz va pishiriq","available":true,"image":"images/tuz-saodat.png"},
   {"id":81,"name":"Tuz — Илецкая (Руссоль)","price":0,"unit":"1 dona","category":"Tuz va pishiriq","available":true,"image":"images/tuz-russol.png"},
   {"id":85,"name":"Xamirturush — Fariman","price":0,"unit":"1 dona","category":"Tuz va pishiriq","available":true,"image":"images/xamirturush-fariman.png"},
@@ -80,7 +83,8 @@ const DEFAULT_PRODUCTS = [
   {"id":92,"name":"Idish yuvish geli — Aprel","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/idish-gel-aprel.png"},
   {"id":93,"name":"Idish yuvish vositasi — SEV","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/idish-sev-liquid.png"},
   {"id":94,"name":"Suyuq vosita (oq idish) — Aprel","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/aprel-suyuq.png"},
-  {"id":95,"name":"Suyuq vosita — Ocean","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/suyuq-ocean.png"}
+  {"id":95,"name":"Suyuq vosita — Ocean","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/suyuq-ocean.png"},
+  {"id":101,"name":"Taglik — Chikako","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"🧻"}
 ];
 
 const STORAGE_KEY = "oziq_dokon_products_v4";
