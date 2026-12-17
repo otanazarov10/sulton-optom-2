@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525002184";
+const DATA_VERSION = "v1797525006831";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -83,8 +83,7 @@ const DEFAULT_PRODUCTS = [
   {"id":92,"name":"Idish yuvish geli — Aprel","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/idish-gel-aprel.png"},
   {"id":93,"name":"Idish yuvish vositasi — SEV","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/idish-sev-liquid.png"},
   {"id":94,"name":"Suyuq vosita (oq idish) — Aprel","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/aprel-suyuq.png"},
-  {"id":95,"name":"Suyuq vosita — Ocean","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/suyuq-ocean.png"},
-  {"id":101,"name":"Taglik — Chikako","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"🧻"}
+  {"id":95,"name":"Suyuq vosita — Ocean","price":0,"unit":"1 dona","category":"Ro'zg'or va gigiyena","available":true,"image":"images/suyuq-ocean.png"}
 ];
 
 const STORAGE_KEY = "oziq_dokon_products_v4";
