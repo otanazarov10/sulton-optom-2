@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797524387785";
+const DATA_VERSION = "v1797524408767";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -62,7 +62,7 @@ const DEFAULT_PRODUCTS = [
   {"id":74,"name":"Mayda makkajo'xori — Mikado","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/makka-mikado.png"},
   {"id":75,"name":"Yashil no'xat — Naturella","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/noxat-goroshek.png"},
   {"id":79,"name":"Konserva — REAL","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/konserva-baltika.png"},
-  {"id":112,"name":"Tuxum","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/tuxum-hamkorlik.png"},
+  {"id":112,"name":"Mahsulot - kanserva","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/tuxum-hamkorlik.png"},
   {"id":113,"name":"Mahsulot (rasm 101211)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101211.png"},
   {"id":114,"name":"Mahsulot (rasm 101305)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101305.png"},
   {"id":115,"name":"Mahsulot (rasm 101328)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-101328.png"},
