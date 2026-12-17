@@ -132,7 +132,7 @@
     }
     function setMusic(on){
       musicOn = !!on;
-      if(musicBtn){ musicBtn.textContent = musicOn ? '?? Musiqa: Yoniq' : '?? Musiqa: O\'chiq'; musicBtn.setAttribute('aria-pressed', musicOn ? 'true':'false'); }
+      if(musicBtn){ musicBtn.textContent = '\uD83C\uDFB5'; musicBtn.setAttribute('aria-pressed', musicOn ? 'true':'false'); }
       if(musicOn) startMusic(); else stopMusic();
     }
     if(musicBtn) {
