@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797525042433";
+const DATA_VERSION = "v1797525068364";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -71,7 +71,7 @@ const DEFAULT_PRODUCTS = [
   {"id":116,"name":"Mahsulot (rasm 102749)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-102749.png"},
   {"id":117,"name":"Mahsulot (rasm 103048)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103048.png"},
   {"id":118,"name":"Mahsulot (rasm 103154)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103154.png"},
-  {"id":119,"name":"Mahsulot (rasm 103312)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103312.png"},
+  {"id":119,"name":"Mahsulot - gugurt jeep","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103312.png"},
   {"id":120,"name":"Mahsulot (rasm 103345)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-103345.png"},
   {"id":121,"name":"Mahsulot (yangi rasm)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-upload-50f3757a.png"},
   {"id":122,"name":"Mahsulot (rasm 103225 / ECO)","price":0,"unit":"1 dona","category":"Boshqa mahsulotlar","available":true,"image":"images/mahsulot-eco-103225.png"},
