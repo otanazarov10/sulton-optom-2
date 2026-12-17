@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1797524625371";
+const DATA_VERSION = "v1797524672236";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -41,7 +41,7 @@ const DEFAULT_PRODUCTS = [
   {"id":44,"name":"Shakar","price":0,"unit":"1 kg","category":"Makaron va don","available":true,"image":"images/shakar-xorazm.png"},
   {"id":50,"name":"mahsulot - novot","price":0,"unit":"1 L","category":"Yog' va margarin","available":true,"image":"images/video-mahsulot.png"},
   {"id":56,"name":"Margarin — Щедрое лето","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-shedroe-leto.png"},
-  {"id":57,"name":"Margarin — Nonna","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nonna.png"},
+  {"id":57,"name":"Margarin — zoloto' polen","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-nonna.png"},
   {"id":58,"name":"Margarin — Miltér","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-milter.png"},
   {"id":59,"name":"Margarin — Домашнее застолье","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/margarin-domashnee-zastolye.png"},
   {"id":60,"name":"Margarin — Сливочные луга","price":0,"unit":"1 dona","category":"Yog' va margarin","available":true,"image":"images/admin-1797524237610.png"},
