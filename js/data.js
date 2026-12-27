@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v15";
+const DATA_VERSION = "v16";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   // Choy va ziravor choylar
@@ -278,6 +278,7 @@ function loadProducts() {
     } else {
       parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) throw new Error("Invalid data");
+      if (parsed.length === 0) throw new Error("Empty cache");
       parsed = applyImageMigrations(parsed);
     }
     return applyImageUpdates(stripWeights(parsed));
