@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v18";
+const DATA_VERSION = "v19";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   // Choy va ziravor choylar
@@ -106,20 +106,20 @@ const DEFAULT_PRODUCTS = [
   // Yangi mahsulotlar (rasmlar joy-joyiga qo'shiladi)
   { id: 123, name: "Idish yuvish vositasi, lavandali: Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🧴" },
   { id: 124, name: "Idish yuvish vositasi, sariq (limon / bergamot): Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/idish-luvra-lemon.png" },
-  { id: 125, name: "Tozalash kukuni: Aprel", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🧼" },
+  { id: 125, name: "Tozalash kukuni: Aprel", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/tozalash-kukuni-aprel.png" },
   { id: 126, name: "Kungaboqar yog‘i, 5 L: Алиф", price: 0, unit: "5 L", category: "Yangi mahsulotlar", available: true, image: "🫒" },
-  { id: 127, name: "Sirka 90%, tuzlama uchun: —", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍾" },
-  { id: 128, name: "Sirka kislotasi 99%, 250 ml: —", price: 0, unit: "250 ml", category: "Yangi mahsulotlar", available: true, image: "🍾" },
-  { id: 129, name: "Assorti (bodring va pomidor), 680 g: Real", price: 0, unit: "680 g", category: "Yangi mahsulotlar", available: true, image: "🥒" },
-  { id: 130, name: "Xamir yaxshilagich: Paknar", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🥣" },
-  { id: 131, name: "Quruq qaymoq: Frima", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🥛" },
-  { id: 132, name: "Qahva: Nescafé Gold", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "☕" },
+  { id: 127, name: "Sirka 90%, tuzlama uchun: —", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/sirka-90.png" },
+  { id: 128, name: "Sirka kislotasi 99%, 250 ml: —", price: 0, unit: "250 ml", category: "Yangi mahsulotlar", available: true, image: "images/sirka-kislotasi.png" },
+  { id: 129, name: "Assorti (bodring va pomidor), 680 g: Real", price: 0, unit: "680 g", category: "Yangi mahsulotlar", available: true, image: "images/assorti-real.png" },
+  { id: 130, name: "Xamir yaxshilagich: Paknar", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/xamir-yaxshilagich-paknar.png" },
+  { id: 131, name: "Quruq qaymoq: Frima", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/quruq-qaymoq-frima.png" },
+  { id: 132, name: "Qahva: Nescafé Gold", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/qahva-nescafe-gold.png" },
   { id: 133, name: "Ko‘k choy, limonli: Bayce", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
-  { id: 134, name: "Ko‘k choy, shaftolili: Bayce", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
+  { id: 134, name: "Ko‘k choy, shaftolili: Bayce", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/choy-bayce-shaftoli.png" },
   { id: 135, name: "Ko‘k choy, qulupnayli: Bayce", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
   { id: 136, name: "Qora choy, limonli: Bayce", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
-  { id: 137, name: "Choy Pleasure: Tess", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
-  { id: 138, name: "Choy Flirt: Tess", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
+  { id: 137, name: "Choy Pleasure: Tess", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/choy-tess-pleasure.png" },
+  { id: 138, name: "Choy Flirt: Tess", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/choy-tess-flirt.png" },
   { id: 139, name: "Choy: Curtis", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
   { id: 140, name: "Sariq quyuq mahsulot (turi aniq emas): Darital", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🫙" },
   { id: 141, name: "Sariq quyuq mahsulot (turi aniq emas): Gap Yo‘q", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🫙" },
