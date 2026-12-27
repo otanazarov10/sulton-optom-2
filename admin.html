@@ -163,7 +163,12 @@
                 <span class="field-hint">Token: github.com/settings/tokens → repo huquqi bilan yaratiladi.</span>
               </div>
               <p id="sync-message" class="form-message" role="alert" aria-live="polite"></p>
-              <button type="button" id="sync-btn" class="btn btn-primary">Hammaga yukla</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="sync-btn" class="btn btn-primary">Hammaga yukla</button>
+                <button type="button" id="pull-github-btn" class="btn btn-secondary">GitHub'dan olish</button>
+                <button type="button" id="export-btn" class="btn btn-secondary">Nusxalash</button>
+              </div>
+              <textarea id="export-box" readonly aria-label="Mahsulotlar nusxasi" style="display:none;width:100%;height:110px;margin-top:10px;font-size:11px;"></textarea>
             </div>
           </div>
 
@@ -223,7 +228,7 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=v19"></script>
-  <script src="js/admin.js?v=v19"></script>
+  <script src="js/data.js?v=v20"></script>
+  <script src="js/admin.js?v=v20"></script>
 </body>
 </html>
