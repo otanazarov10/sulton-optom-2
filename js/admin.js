@@ -37,6 +37,9 @@
 
   // GitHub sync
   const syncBtn = document.getElementById('sync-btn');
+  const pullGithubBtn = document.getElementById('pull-github-btn');
+  const exportBtn = document.getElementById('export-btn');
+  const exportBox = document.getElementById('export-box');
   const githubToken = document.getElementById('github-token');
   const syncMessage = document.getElementById('sync-message');
 
@@ -76,6 +79,8 @@
     resetDataBtn.addEventListener('click', handleResetData);
     passwordForm.addEventListener('submit', handlePasswordChange);
     if (syncBtn) syncBtn.addEventListener('click', function () { publishToGithub(false); });
+    if (pullGithubBtn) pullGithubBtn.addEventListener('click', pullFromGithub);
+    if (exportBtn) exportBtn.addEventListener('click', exportProducts);
     if (githubToken) {
       githubToken.value = localStorage.getItem('oziq_github_token') || '';
     }
@@ -472,6 +477,39 @@
       throw new Error('Yuklash xatosi ' + res.status + (detail ? ': ' + detail : ''));
     }
   }
+  async function pullFromGithub() {
+    const ok = window.confirm('Telefondagi admin o\'zgarishlari GitHub\'dagi eng yangi versiya bilan almashtiriladi. Davom etasizmi?');
+    if (!ok) return;
+    try {
+      const res = await fetch('https://api.github.com/repos/otanazarov10/sulton-optom-2/contents/js/data.js?t=' + Date.now(), {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (!res.ok) throw new Error('GitHub ma\'lumoti o\'qilmadi (' + res.status + ')');
+      const info = await res.json();
+      const src = decodeBase64Utf8(info.content);
+      const parsed = new Function(src + '; return { DEFAULT_PRODUCTS: DEFAULT_PRODUCTS, DATA_VERSION: DATA_VERSION };')();
+      if (!Array.isArray(parsed.DEFAULT_PRODUCTS) || parsed.DEFAULT_PRODUCTS.length === 0) throw new Error('Bo\'sh ma\'lumot');
+      products = parsed.DEFAULT_PRODUCTS.map(function (p) { return Object.assign({}, p); });
+      saveProducts(products);
+      try { localStorage.setItem(DATA_VERSION_KEY, parsed.DATA_VERSION); } catch (e) {}
+      refreshUI();
+      showMessage(syncMessage, 'GitHub\'dagi yangi ma\'lumot olindi: ' + products.length + ' ta mahsulot.', 'success');
+    } catch (err) {
+      showMessage(syncMessage, 'Xatolik: ' + (err && err.message ? err.message : String(err)), 'error');
+    }
+  }
+
+  function exportProducts() {
+    if (exportBox) {
+      exportBox.style.display = 'block';
+      exportBox.value = JSON.stringify(products);
+      exportBox.focus();
+      exportBox.select();
+    }
+    try { navigator.clipboard.writeText(JSON.stringify(products)); } catch (e) {}
+    showMessage(syncMessage, 'Nusxalandi. Agar yuborish kerak bo\'lsa, pastdagi matnni menga yuboring.', 'success');
+  }
+
   function autoPublish() {
     if (!localStorage.getItem('oziq_github_token')) return;
     publishToGithub(true);
@@ -501,6 +539,13 @@
       if (!dataRes.ok) throw new Error('js/data.js o\'qilmadi — token noto\'g\'ri bo\'lishi mumkin');
       const dataInfo = await dataRes.json();
       let source = decodeBase64Utf8(dataInfo.content);
+
+      const remoteVersion = (source.match(/const\s+DATA_VERSION\s*=\s*"([^"]+)"/) || [])[1] || '';
+      const localVersion = localStorage.getItem(DATA_VERSION_KEY) || '';
+      if (remoteVersion && localVersion && remoteVersion !== localVersion) {
+        const ok = window.confirm('GitHub\'da yangi versiya bor (' + remoteVersion + '). Avval "GitHub\'dan olish" tavsiya etiladi, aks holda yangi rasmlar o\'chib qolishi mumkin. Baribir o\'zgarishlaringizni yuklaysizmi?');
+        if (!ok) return;
+      }
 
       const arrayRe = /const\s+DEFAULT_PRODUCTS\s*=\s*\[[\s\S]*?\n\];/;
       if (!arrayRe.test(source)) throw new Error('DEFAULT_PRODUCTS topilmadi');
