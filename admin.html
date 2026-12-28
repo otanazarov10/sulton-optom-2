@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=v25">
+  <link rel="stylesheet" href="css/style.css?v=v26">
 </head>
 <body>
   <header class="site-header">
@@ -210,16 +210,18 @@
           <div class="panel-header panel-header-row">
             <div>
               <h2 class="panel-title">Mehmonlar va xabarlar</h2>
-              <p class="panel-sub">Saytga kirganlar, Instagram akkauntlari va yozilgan xabarlar — faqat sizga ko'rinadi.</p>
+              <p class="panel-sub">Bugungi kirishlar, mehmonlar va yozilgan xabarlar — faqat sizga ko'rinadi.</p>
             </div>
             <button type="button" id="refresh-visitors-btn" class="btn btn-secondary btn-sm">Yangilash</button>
           </div>
 
           <div class="visitor-stats">
+            <div class="vstat vstat-today"><span>Bugun kirganlar</span><strong id="visits-today">0</strong></div>
             <div class="vstat"><span>Jami kirish</span><strong id="visits-total">0</strong></div>
-            <div class="vstat"><span>Mehmonlar</span><strong id="visitors-unique">0</strong></div>
+            <div class="vstat"><span>No'yob mehmon</span><strong id="visitors-unique">0</strong></div>
             <div class="vstat"><span>Xabarlar</span><strong id="msgs-total">0</strong></div>
           </div>
+          <p class="panel-sub" style="margin:-6px 0 12px;">Mehmonlardan hech narsa so'ralmaydi: kirishi avtomatik qayd etiladi. Instagram ilovasidan kirganlar belgilanadi; xabar ichiga <code>@username</code> yozilsa, u ham alohida ko'rinadi.</p>
 
           <p id="visitor-msg" class="form-message" role="alert" aria-live="polite"></p>
 
@@ -286,10 +288,10 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=v25"></script>
-  <script src="js/sulton-key.js?v=v25"></script>
-  <script src="js/sulton-config.js?v=v25"></script>
-  <script src="js/sulton-crypto.js?v=v25"></script>
-  <script src="js/admin.js?v=v25"></script>
+  <script src="js/data.js?v=v26"></script>
+  <script src="js/sulton-key.js?v=v26"></script>
+  <script src="js/sulton-config.js?v=v26"></script>
+  <script src="js/sulton-crypto.js?v=v26"></script>
+  <script src="js/admin.js?v=v26"></script>
 </body>
 </html>
