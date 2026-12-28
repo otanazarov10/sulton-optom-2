@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=v24">
+  <link rel="stylesheet" href="css/style.css?v=v25">
 </head>
 <body>
   <header class="site-header">
@@ -204,6 +204,64 @@
             </div>
           </div>
         </div>
+
+        <!-- MEHMONLAR VA XABARLAR (faqat admin) -->
+        <div class="panel panel-visitors" style="margin-top:22px;">
+          <div class="panel-header panel-header-row">
+            <div>
+              <h2 class="panel-title">Mehmonlar va xabarlar</h2>
+              <p class="panel-sub">Saytga kirganlar, Instagram akkauntlari va yozilgan xabarlar — faqat sizga ko'rinadi.</p>
+            </div>
+            <button type="button" id="refresh-visitors-btn" class="btn btn-secondary btn-sm">Yangilash</button>
+          </div>
+
+          <div class="visitor-stats">
+            <div class="vstat"><span>Jami kirish</span><strong id="visits-total">0</strong></div>
+            <div class="vstat"><span>Mehmonlar</span><strong id="visitors-unique">0</strong></div>
+            <div class="vstat"><span>Xabarlar</span><strong id="msgs-total">0</strong></div>
+          </div>
+
+          <p id="visitor-msg" class="form-message" role="alert" aria-live="polite"></p>
+
+          <div class="visitor-setup">
+            <h3 class="subsection-title">1. Firebase bazasini ulash</h3>
+            <p class="panel-sub" style="margin-bottom:10px;">Firebase Console → Realtime Database → Database URL ni kiriting va «Hammaga ulash» ni bosing (GitHub token kerak).</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="url" id="firebase-url" placeholder="https://...firebaseio.com" style="flex:1;min-width:220px;">
+              <button type="button" id="save-firebase-btn" class="btn btn-primary btn-sm">Hammaga ulash</button>
+            </div>
+            <details class="setup-details">
+              <summary>Firebase'ni 2 daqiqada yaratish</summary>
+              <ol>
+                <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> → «Add project»</li>
+                <li>Bo'lim «Realtime Database» → «Create database» → rejimni tanlang</li>
+                <li>«Rules» bo'lagiga yozing: <code>{ "rules": { ".read": true, ".write": true } }</code> (ma'lumot shifrlangan, mehmonlar o'qiy olmaydi)</li>
+                <li>Yuqoridagi «Database URL» ni shu yonga joylab, «Hammaga ulash» ni bosing</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="visitor-setup">
+            <h3 class="subsection-title">2. Maxfiy kalit</h3>
+            <p class="panel-sub" style="margin-bottom:10px;">GitHub token kiritilganda kalit <strong>avtomatik</strong> yuklanadi. Kerak bo'lsa <strong>SULTON_MAXFIY_KALIT.txt</strong> faylini tanlang yoki matnini joylang.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="password" id="admin-key" placeholder="Maxfiy kalit" style="flex:1;min-width:200px;">
+              <input type="file" id="admin-key-file" accept=".txt,text/plain" style="max-width:190px;font-size:12px;">
+              <button type="button" id="save-admin-key-btn" class="btn btn-secondary btn-sm">Saqlash</button>
+            </div>
+          </div>
+
+          <div class="visitor-cols">
+            <div class="visitor-col">
+              <h3 class="subsection-title">Saytga kirganlar</h3>
+              <div id="visitors-list" class="visitor-list"><p class="panel-sub">Hali ma'lumot yo'q.</p></div>
+            </div>
+            <div class="visitor-col">
+              <h3 class="subsection-title">Xabarlar</h3>
+              <div id="messages-list" class="visitor-list"><p class="panel-sub">Hali xabar yo'q.</p></div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -228,7 +286,10 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=v24"></script>
-  <script src="js/admin.js?v=v24"></script>
+  <script src="js/data.js?v=v25"></script>
+  <script src="js/sulton-key.js?v=v25"></script>
+  <script src="js/sulton-config.js?v=v25"></script>
+  <script src="js/sulton-crypto.js?v=v25"></script>
+  <script src="js/admin.js?v=v25"></script>
 </body>
 </html>
