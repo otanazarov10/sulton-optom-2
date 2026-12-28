@@ -26,14 +26,26 @@
     return /Instagram/i.test(navigator.userAgent || '') || /instagram\.com/i.test(document.referrer || '');
   }
 
+  function backendType() {
+    const saved = localStorage.getItem('sulton_backend_type') || '';
+    if (saved) return saved;
+    if (typeof SULTON_BACKEND_TYPE !== 'undefined') return SULTON_BACKEND_TYPE;
+    return /firebaseio\.com|firebasedatabase\.app/i.test(backendUrl()) ? 'firebase' : 'restful';
+  }
+
   async function sendRecord(payload) {
     const url = backendUrl();
     if (!url || typeof SultonCrypto === 'undefined' || typeof SULTON_PUBLIC_KEY === 'undefined') return false;
     const enc = await SultonCrypto.encrypt(payload, SULTON_PUBLIC_KEY);
-    const res = await fetch(url + '/records.json', {
+    const ts = Date.now();
+    const isFirebase = backendType() === 'firebase';
+    const body = isFirebase
+      ? { enc: enc, ts: ts }
+      : { name: 'Sulton Optom_2', data: { enc: enc, ts: ts } };
+    const res = await fetch(url + (isFirebase ? '/records.json' : '/objects'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ enc: enc, ts: Date.now() })
+      body: JSON.stringify(body)
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return true;
