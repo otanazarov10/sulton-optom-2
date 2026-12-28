@@ -26,26 +26,14 @@
     return /Instagram/i.test(navigator.userAgent || '') || /instagram\.com/i.test(document.referrer || '');
   }
 
-  function backendType() {
-    const saved = localStorage.getItem('sulton_backend_type') || '';
-    if (saved) return saved;
-    if (typeof SULTON_BACKEND_TYPE !== 'undefined') return SULTON_BACKEND_TYPE;
-    return /firebaseio\.com|firebasedatabase\.app/i.test(backendUrl()) ? 'firebase' : 'restful';
-  }
-
   async function sendRecord(payload) {
     const url = backendUrl();
     if (!url || typeof SultonCrypto === 'undefined' || typeof SULTON_PUBLIC_KEY === 'undefined') return false;
     const enc = await SultonCrypto.encrypt(payload, SULTON_PUBLIC_KEY);
-    const ts = Date.now();
-    const isFirebase = backendType() === 'firebase';
-    const body = isFirebase
-      ? { enc: enc, ts: ts }
-      : { name: 'Sulton Optom_2', data: { enc: enc, ts: ts } };
-    const res = await fetch(url + (isFirebase ? '/records.json' : '/objects'), {
+    const res = await fetch(url + '/records.json', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+      body: JSON.stringify({ enc: enc, ts: Date.now() })
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return true;
@@ -79,14 +67,18 @@
     logVisit();
 
     if (guestForm) {
+      if (!backendUrl()) {
+        guestForm.style.display = 'none';
+        const note = document.createElement('p');
+        note.className = 'gb-note';
+        note.textContent = 'Xabar yuborish bo\\'limi ochilish arafasida \u2728';
+        guestForm.parentNode.appendChild(note);
+        return;
+      }
       guestForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const text = (guestMsg.value || '').trim();
         if (!text) return;
-        if (!backendUrl()) {
-          setStatus('Ulanish hali sozlanmagan', true);
-          return;
-        }
         const btn = guestForm.querySelector('button[type=submit]');
         btn.disabled = true;
         setStatus('Yuborilmoqda...', false);
