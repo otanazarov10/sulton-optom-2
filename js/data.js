@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v23";
+const DATA_VERSION = "v24";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   // Choy va ziravor choylar
@@ -103,7 +103,6 @@ const DEFAULT_PRODUCTS = [
   { id: 94, name: "Suyuq vosita (oq idish) — Aprel", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "images/aprel-suyuq.png" },
   { id: 95, name: "Suyuq vosita — Ocean", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "images/suyuq-ocean.png" },
   { id: 143, name: "Qo'l yuvish vositasi — LUX (Binafsha / Purple Orchid)", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "images/lux-qol-yuvish-binafsha.png" },
-  { id: 101, name: "Taglik — Chikako", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "🧻" },
   // Yangi mahsulotlar (rasmlar joy-joyiga qo'shiladi)
   { id: 123, name: "Idish yuvish vositasi, lavandali: Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/idish-luvra-lavanda.png" },
   { id: 124, name: "Idish yuvish vositasi, sariq (limon / bergamot): Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/idish-luvra-lemon.png" },
