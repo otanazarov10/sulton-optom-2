@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=v24">
+  <link rel="stylesheet" href="css/style.css?v=v25">
 </head>
 <body>
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -118,18 +118,65 @@
         </div>
       </div>
     </section>
+
+    <section class="guestbook section" id="guestbook">
+      <div class="container">
+        <div class="guestbook-card">
+          <div class="gb-head">
+            <p class="eyebrow">Xabar qoldiring</p>
+            <h2 class="section-title">Do'konga yozing</h2>
+            <p class="gb-note">Savol, taklif yoki xabar yozing — barchasi faqat do'kon egasiga ko'rinadi.</p>
+          </div>
+          <form id="guest-form" class="gb-form">
+            <div class="gb-field">
+              <label for="guest-ig">Instagram akkauntingiz</label>
+              <input type="text" id="guest-ig" placeholder="@username" maxlength="30" autocomplete="off">
+            </div>
+            <div class="gb-field">
+              <label for="guest-msg">Xabaringiz</label>
+              <textarea id="guest-msg" placeholder="Assalomu alaykum..." maxlength="160" rows="3" required></textarea>
+            </div>
+            <div class="gb-foot">
+              <span id="guest-status" class="gb-status" aria-live="polite"></span>
+              <button type="submit" class="btn btn-primary">Yuborish</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-brand">Sulton Optom<sup>2</sup></p>
-      <p>&copy; <span id="footer-year"></span> Sulton Optom_2. Barcha huquqlar himoyalangan.</p>
+      <p>&copy; <span id="footer-year"></span> Sulton Optom_2. Barcha huquqlar himoyalangan. <a href="#" id="ig-edit-btn" class="ig-edit">Instagram: <span id="ig-label">Instagram</span></a></p>
     </div>
   </footer>
 
-  <script src="js/data.js?v=v24"></script>
-  <script src="js/festive.js?v=v24"></script>
-  <script src="js/main.js?v=v24"></script>
+  <!-- Instagram akkaunt so'rash oynasi -->
+  <div id="ig-modal" class="ig-modal" aria-hidden="true">
+    <div class="ig-dialog" role="dialog" aria-modal="true" aria-labelledby="ig-title">
+      <div class="ig-icon">◎</div>
+      <h3 id="ig-title">Instagram akkauntingiz</h3>
+      <p>Do'konimizga xush kelibsiz! Xabarlar faqat egasiga ko'rinadi.</p>
+      <form id="ig-form" class="ig-form">
+        <div class="ig-input-wrap">
+          <span>@</span>
+          <input type="text" id="ig-input" placeholder="username" maxlength="30" autocomplete="off" spellcheck="false">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Davom etish</button>
+        <button type="button" id="ig-skip" class="ig-skip">O'tkazib yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=v25"></script>
+  <script src="js/festive.js?v=v25"></script>
+  <script src="js/main.js?v=v25"></script>
+  <script src="js/sulton-key.js?v=v25"></script>
+  <script src="js/sulton-config.js?v=v25"></script>
+  <script src="js/sulton-crypto.js?v=v25"></script>
+  <script src="js/sulton-guest.js?v=v25"></script>
 </body>
 </html>
 
