@@ -71,7 +71,7 @@
         guestForm.style.display = 'none';
         const note = document.createElement('p');
         note.className = 'gb-note';
-        note.textContent = 'Xabar yuborish bo\\'limi ochilish arafasida \u2728';
+        note.textContent = "Xabar yuborish bo'limi ochilish arafasida \u2728";
         guestForm.parentNode.appendChild(note);
         return;
       }
