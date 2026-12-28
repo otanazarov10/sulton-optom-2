@@ -143,21 +143,9 @@
     refreshUI();
     loadPrivateKeyFromGithub().then(refreshVisitors);
     if (!visitorsTimer) {
-      const isFirebase = getBackendType() === 'firebase';
-      function autoRefresh() {
-        if (document.hidden) return;
-        if (!isFirebase) {
-          const day = new Date().toLocaleDateString('sv-SE');
-          const k = 'sulton_auto_poll_' + day;
-          const n = Number(localStorage.getItem(k) || '0');
-          if (n >= 30) return; // vaqtinchalik bepul bazaning kunlik limitini asrash
-          localStorage.setItem(k, String(n + 1));
-        }
-        refreshVisitors();
-      }
-      visitorsTimer = setInterval(autoRefresh, isFirebase ? 5000 : 60000);
+      visitorsTimer = setInterval(refreshVisitors, 5000);
       document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) autoRefresh();
+        if (!document.hidden) refreshVisitors();
       });
     }
   }
@@ -638,13 +626,6 @@
       (typeof SULTON_BACKEND_URL !== 'undefined' ? SULTON_BACKEND_URL : '') || '';
   }
 
-  function getBackendType() {
-    const saved = localStorage.getItem('sulton_backend_type') || '';
-    if (saved) return saved;
-    if (typeof SULTON_BACKEND_TYPE !== 'undefined') return SULTON_BACKEND_TYPE;
-    return /firebaseio\.com|firebasedatabase\.app/i.test(getBackendUrl()) ? 'firebase' : 'restful';
-  }
-
   function formatTime(ts) {
     try {
       return new Date(Number(ts) || Date.now()).toLocaleString('uz-UZ', {
@@ -685,14 +666,12 @@
     }
     if (refreshVisitorsBtn) refreshVisitorsBtn.disabled = true;
     try {
-      const isFirebase = getBackendType() === 'firebase';
-      const res = await fetch(url + (isFirebase ? '/records.json?t=' : '/objects?t=') + Date.now());
+      const res = await fetch(url + '/records.json?t=' + Date.now());
       if (!res.ok) throw new Error('Baza o\'qilmadi (' + res.status + ')');
       const raw = await res.json();
       const items = [];
       const records = raw && typeof raw === 'object' ? Object.values(raw) : [];
-      for (const row of records) {
-        const r = isFirebase ? row : (row && row.data ? row.data : null);
+      for (const r of records) {
         if (!r || !r.enc) continue;
         try {
           const d = await SultonCrypto.decrypt(r.enc, key);
@@ -788,11 +767,9 @@
       if (!cur.ok) throw new Error('Konfiguratsiya o\'qilmadi (' + cur.status + ')');
       const info = await cur.json();
       const content = '// Firebase Realtime Database manzili (admin panel orqali yangilanadi)\n' +
-        'const SULTON_BACKEND_URL = ' + JSON.stringify(url) + ';\n' +
-        'const SULTON_BACKEND_TYPE = "firebase";\n';
+        'const SULTON_BACKEND_URL = ' + JSON.stringify(url) + ';\n';
       await putGithubFile(api, headers, info.sha, content, 'Connect Firebase visitor backend', 'v' + Date.now());
       localStorage.setItem('sulton_backend_url', url);
-      localStorage.setItem('sulton_backend_type', 'firebase');
       localStorage.setItem('oziq_github_token', token);
       showMessage(visitorMsg, 'Ulendi! Endi mehmonlar yozishi mumkin ✅', 'success');
       refreshVisitors();
