@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=v25">
+  <link rel="stylesheet" href="css/style.css?v=v26">
 </head>
 <body>
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -54,6 +54,25 @@
             <p class="hero-card-title">Har kuni yangi mahsulotlar</p>
             <p class="hero-card-text">Sifatli mahsulotlar va qulay xizmat. Sizni kutamiz!</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery section" aria-label="Yetkazib berish">
+      <div class="container">
+        <div class="delivery-card">
+          <div class="delivery-badge" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <div class="delivery-copy">
+            <p class="eyebrow">Qulay xizmat</p>
+            <h2>Bizda yetkazib berish ham mavjud</h2>
+            <p>Kerakli mahsulotlaringizni xabar yoki qo'ng'iroq orqali ayting — o'zingizga yetkazib beramiz.</p>
+          </div>
+          <a class="delivery-cta" href="tel:+998938786011">
+            <span>Yetkazib berishga yozish</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -129,12 +148,8 @@
           </div>
           <form id="guest-form" class="gb-form">
             <div class="gb-field">
-              <label for="guest-ig">Instagram akkauntingiz</label>
-              <input type="text" id="guest-ig" placeholder="@username" maxlength="30" autocomplete="off">
-            </div>
-            <div class="gb-field">
               <label for="guest-msg">Xabaringiz</label>
-              <textarea id="guest-msg" placeholder="Assalomu alaykum..." maxlength="160" rows="3" required></textarea>
+              <textarea id="guest-msg" placeholder="Savolingiz, taklif yoki yetkazib berish uchun xabaringizni yozing..." maxlength="220" rows="3" required></textarea>
             </div>
             <div class="gb-foot">
               <span id="guest-status" class="gb-status" aria-live="polite"></span>
@@ -149,34 +164,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-brand">Sulton Optom<sup>2</sup></p>
-      <p>&copy; <span id="footer-year"></span> Sulton Optom_2. Barcha huquqlar himoyalangan. <a href="#" id="ig-edit-btn" class="ig-edit">Instagram: <span id="ig-label">Instagram</span></a></p>
+      <p>&copy; <span id="footer-year"></span> Sulton Optom_2. Barcha huquqlar himoyalangan.</p>
     </div>
   </footer>
 
-  <!-- Instagram akkaunt so'rash oynasi -->
-  <div id="ig-modal" class="ig-modal" aria-hidden="true">
-    <div class="ig-dialog" role="dialog" aria-modal="true" aria-labelledby="ig-title">
-      <div class="ig-icon">◎</div>
-      <h3 id="ig-title">Instagram akkauntingiz</h3>
-      <p>Do'konimizga xush kelibsiz! Xabarlar faqat egasiga ko'rinadi.</p>
-      <form id="ig-form" class="ig-form">
-        <div class="ig-input-wrap">
-          <span>@</span>
-          <input type="text" id="ig-input" placeholder="username" maxlength="30" autocomplete="off" spellcheck="false">
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Davom etish</button>
-        <button type="button" id="ig-skip" class="ig-skip">O'tkazib yuborish</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="js/data.js?v=v25"></script>
-  <script src="js/festive.js?v=v25"></script>
-  <script src="js/main.js?v=v25"></script>
-  <script src="js/sulton-key.js?v=v25"></script>
-  <script src="js/sulton-config.js?v=v25"></script>
-  <script src="js/sulton-crypto.js?v=v25"></script>
-  <script src="js/sulton-guest.js?v=v25"></script>
+  <script src="js/data.js?v=v26"></script>
+  <script src="js/festive.js?v=v26"></script>
+  <script src="js/main.js?v=v26"></script>
+  <script src="js/sulton-key.js?v=v26"></script>
+  <script src="js/sulton-config.js?v=v26"></script>
+  <script src="js/sulton-crypto.js?v=v26"></script>
+  <script src="js/sulton-guest.js?v=v26"></script>
 </body>
 </html>
 
