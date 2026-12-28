@@ -43,6 +43,21 @@
   const githubToken = document.getElementById('github-token');
   const syncMessage = document.getElementById('sync-message');
 
+  // Visitors / private chat
+  const refreshVisitorsBtn = document.getElementById('refresh-visitors-btn');
+  const visitsTotal = document.getElementById('visits-total');
+  const visitorsUnique = document.getElementById('visitors-unique');
+  const msgsTotal = document.getElementById('msgs-total');
+  const visitorMsg = document.getElementById('visitor-msg');
+  const visitorsList = document.getElementById('visitors-list');
+  const messagesList = document.getElementById('messages-list');
+  const firebaseUrlInput = document.getElementById('firebase-url');
+  const saveFirebaseBtn = document.getElementById('save-firebase-btn');
+  const adminKeyInput = document.getElementById('admin-key');
+  const adminKeyFile = document.getElementById('admin-key-file');
+  const saveAdminKeyBtn = document.getElementById('save-admin-key-btn');
+  let visitorsTimer = null;
+
   // Password
   const passwordForm = document.getElementById('password-form');
   const newPassword = document.getElementById('new-password');
@@ -84,6 +99,21 @@
     if (githubToken) {
       githubToken.value = localStorage.getItem('oziq_github_token') || '';
     }
+    if (firebaseUrlInput) firebaseUrlInput.value = getBackendUrl();
+    if (adminKeyInput) adminKeyInput.value = localStorage.getItem('sulton_admin_key') || '';
+    if (refreshVisitorsBtn) refreshVisitorsBtn.addEventListener('click', refreshVisitors);
+    if (saveFirebaseBtn) saveFirebaseBtn.addEventListener('click', saveFirebaseUrl);
+    if (saveAdminKeyBtn) saveAdminKeyBtn.addEventListener('click', saveAdminKey);
+    if (adminKeyFile) adminKeyFile.addEventListener('change', function () {
+      const f = adminKeyFile.files && adminKeyFile.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        if (adminKeyInput) adminKeyInput.value = String(reader.result || '').trim();
+        saveAdminKey();
+      };
+      reader.readAsText(f);
+    });
 
     modalBackdrop.addEventListener('click', closeModal);
     confirmCancel.addEventListener('click', closeModal);
@@ -110,6 +140,8 @@
     adminPanel.style.display = 'block';
     products = loadProducts();
     refreshUI();
+    loadPrivateKeyFromGithub().then(refreshVisitors);
+    if (!visitorsTimer) visitorsTimer = setInterval(refreshVisitors, 30000);
   }
 
   function handleLogin(e) {
@@ -127,6 +159,7 @@
 
   function handleLogout() {
     setLoggedIn(false);
+    if (visitorsTimer) { clearInterval(visitorsTimer); visitorsTimer = null; }
     resetForm();
     showLogin();
   }
@@ -565,6 +598,7 @@
 
       localStorage.setItem('oziq_github_token', token);
       try { localStorage.setItem(DATA_VERSION_KEY, version); } catch (e) {}
+      loadPrivateKeyFromGithub().then(refreshVisitors);
       if (silent) {
         showMessage(formMessage, 'Hammaga yuklandi ✅', 'success');
         autoHideMessage(formMessage);
@@ -577,6 +611,165 @@
       else showMessage(syncMessage, msg, 'error');
     } finally {
       if (!silent) syncBtn.disabled = false;
+    }
+  }
+
+  /* ---------- Mehmonlar va xabarlar ---------- */
+  function getBackendUrl() {
+    return localStorage.getItem('sulton_backend_url') ||
+      (typeof SULTON_BACKEND_URL !== 'undefined' ? SULTON_BACKEND_URL : '') || '';
+  }
+
+  function formatTime(ts) {
+    try {
+      return new Date(Number(ts) || Date.now()).toLocaleString('uz-UZ', {
+        day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) { return ''; }
+  }
+
+  async function loadPrivateKeyFromGithub() {
+    if (localStorage.getItem('sulton_admin_key')) return;
+    const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
+    if (!token) return;
+    try {
+      const res = await fetch('https://api.github.com/repos/otanazarov10/sulton-optom-2-private/contents/admin-key.txt?t=' + Date.now(), {
+        headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (!res.ok) return;
+      const info = await res.json();
+      const key = decodeBase64Utf8(info.content).trim();
+      const bytes = Uint8Array.from(atob(key.replace(/\s/g, '')), c => c.charCodeAt(0));
+      await crypto.subtle.importKey('pkcs8', bytes, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
+      localStorage.setItem('sulton_admin_key', key);
+      if (adminKeyInput) adminKeyInput.value = key;
+    } catch (e) {}
+  }
+
+  async function refreshVisitors() {
+    if (!visitorMsg || !isLoggedIn()) return;
+    const url = getBackendUrl().replace(/\/+$/, '');
+    const key = localStorage.getItem('sulton_admin_key') || '';
+    if (!url) {
+      showMessage(visitorMsg, 'Avval Firebase bazasini ulang (1-qadam).', 'error');
+      return;
+    }
+    if (!key) {
+      showMessage(visitorMsg, 'Xabarlarni o\'qish uchun maxfiy kalitni kiriting (2-qadam).', 'error');
+      return;
+    }
+    if (refreshVisitorsBtn) refreshVisitorsBtn.disabled = true;
+    try {
+      const res = await fetch(url + '/records.json?t=' + Date.now());
+      if (!res.ok) throw new Error('Baza o\'qilmadi (' + res.status + ')');
+      const raw = await res.json();
+      const items = [];
+      const records = raw && typeof raw === 'object' ? Object.values(raw) : [];
+      for (const r of records) {
+        if (!r || !r.enc) continue;
+        try {
+          const d = await SultonCrypto.decrypt(r.enc, key);
+          if (d && (d.type === 'visit' || d.type === 'msg')) {
+            items.push({ type: d.type, u: d.u || '@mehmon', m: d.m || '', sid: d.sid || '', ts: Number(d.ts) || Number(r.ts) || 0 });
+          }
+        } catch (e) {}
+      }
+      items.sort(function (a, b) { return b.ts - a.ts; });
+
+      const visits = items.filter(function (i) { return i.type === 'visit'; });
+      const msgs = items.filter(function (i) { return i.type === 'msg'; });
+      const sids = new Set(visits.map(function (i) { return i.sid; }).filter(Boolean));
+
+      if (visitsTotal) visitsTotal.textContent = String(visits.length);
+      if (visitorsUnique) visitorsUnique.textContent = String(sids.size || visits.length);
+      if (msgsTotal) msgsTotal.textContent = String(msgs.length);
+
+      // Instagram bo'yicha guruhlash
+      const byUser = {};
+      visits.forEach(function (i) {
+        if (!byUser[i.u]) byUser[i.u] = { u: i.u, count: 0, last: 0 };
+        byUser[i.u].count++;
+        if (i.ts > byUser[i.u].last) byUser[i.u].last = i.ts;
+      });
+      const userList = Object.values(byUser).sort(function (a, b) { return b.last - a.last; });
+      if (visitorsList) {
+        visitorsList.innerHTML = userList.length
+          ? userList.map(function (v) {
+              return '<div class="visitor-item"><span class="v-user">' + escapeHtml(v.u) +
+                '</span><span class="v-meta">' + v.count + ' marta · ' + formatTime(v.last) + '</span></div>';
+            }).join('')
+          : '<p class="panel-sub">Hali kirishlar yo\'q.</p>';
+      }
+      if (messagesList) {
+        messagesList.innerHTML = msgs.length
+          ? msgs.map(function (m) {
+              return '<div class="msg-item"><div class="msg-head"><span class="v-user">' + escapeHtml(m.u) +
+                '</span><span class="v-meta">' + formatTime(m.ts) + '</span></div><p>' + escapeHtml(m.m) + '</p></div>';
+            }).join('')
+          : '<p class="panel-sub">Hali xabar yo\'q.</p>';
+      }
+      hideMessage(visitorMsg);
+    } catch (err) {
+      showMessage(visitorMsg, 'Xatolik: ' + (err && err.message ? err.message : String(err)), 'error');
+    } finally {
+      if (refreshVisitorsBtn) refreshVisitorsBtn.disabled = false;
+    }
+  }
+
+  async function saveFirebaseUrl() {
+    hideMessage(visitorMsg);
+    const url = (firebaseUrlInput.value || '').trim().replace(/\/+$/, '');
+    if (!/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(url)) {
+      showMessage(visitorMsg, 'To\'g\'ri Firebase Database URL kiriting (https://...firebaseio.com)', 'error');
+      return;
+    }
+    const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
+    if (!token) {
+      showMessage(visitorMsg, 'Hammaga ulash uchun GitHub token kiriting.', 'error');
+      return;
+    }
+    if (saveFirebaseBtn) saveFirebaseBtn.disabled = true;
+    showMessage(visitorMsg, 'Ulashmoqda...', 'success');
+    try {
+      const api = 'https://api.github.com/repos/otanazarov10/sulton-optom-2/contents/js/sulton-config.js';
+      const headers = {
+        'Authorization': 'token ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      const cur = await fetch(api, { headers: headers });
+      if (!cur.ok) throw new Error('Konfiguratsiya o\'qilmadi (' + cur.status + ')');
+      const info = await cur.json();
+      const content = '// Firebase Realtime Database manzili (admin panel orqali yangilanadi)\n' +
+        'const SULTON_BACKEND_URL = ' + JSON.stringify(url) + ';\n';
+      await putGithubFile(api, headers, info.sha, content, 'Connect Firebase visitor backend', 'v' + Date.now());
+      localStorage.setItem('sulton_backend_url', url);
+      localStorage.setItem('oziq_github_token', token);
+      showMessage(visitorMsg, 'Ulendi! Endi mehmonlar yozishi mumkin ✅', 'success');
+      refreshVisitors();
+    } catch (err) {
+      showMessage(visitorMsg, 'Xatolik: ' + (err && err.message ? err.message : String(err)), 'error');
+    } finally {
+      if (saveFirebaseBtn) saveFirebaseBtn.disabled = false;
+    }
+  }
+
+  async function saveAdminKey() {
+    hideMessage(visitorMsg);
+    const key = (adminKeyInput.value || '').trim();
+    if (!key) {
+      showMessage(visitorMsg, 'Maxfiy kalitni kiriting yoki faylni tanlang.', 'error');
+      return;
+    }
+    try {
+      const bytes = Uint8Array.from(atob(key.replace(/\s/g, '')), c => c.charCodeAt(0));
+      await crypto.subtle.importKey('pkcs8', bytes, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
+      localStorage.setItem('sulton_admin_key', key);
+      if (adminKeyFile) adminKeyFile.value = '';
+      showMessage(visitorMsg, 'Kalit saqlandi ✅', 'success');
+      refreshVisitors();
+    } catch (e) {
+      showMessage(visitorMsg, 'Kalit noto\'g\'ri ko\'rinadi. Faylni to\'liq tanlang.', 'error');
     }
   }
 
