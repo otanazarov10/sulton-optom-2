@@ -45,6 +45,7 @@
 
   // Visitors / private chat
   const refreshVisitorsBtn = document.getElementById('refresh-visitors-btn');
+  const visitsToday = document.getElementById('visits-today');
   const visitsTotal = document.getElementById('visits-total');
   const visitorsUnique = document.getElementById('visitors-unique');
   const msgsTotal = document.getElementById('msgs-total');
@@ -141,7 +142,12 @@
     products = loadProducts();
     refreshUI();
     loadPrivateKeyFromGithub().then(refreshVisitors);
-    if (!visitorsTimer) visitorsTimer = setInterval(refreshVisitors, 30000);
+    if (!visitorsTimer) {
+      visitorsTimer = setInterval(refreshVisitors, 5000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) refreshVisitors();
+      });
+    }
   }
 
   function handleLogin(e) {
@@ -670,7 +676,14 @@
         try {
           const d = await SultonCrypto.decrypt(r.enc, key);
           if (d && (d.type === 'visit' || d.type === 'msg')) {
-            items.push({ type: d.type, u: d.u || '@mehmon', m: d.m || '', sid: d.sid || '', ts: Number(d.ts) || Number(r.ts) || 0 });
+            items.push({
+              type: d.type,
+              u: d.u || '',
+              m: d.m || '',
+              sid: d.sid || '',
+              ig: !!d.ig,
+              ts: Number(d.ts) || Number(r.ts) || 0
+            });
           }
         } catch (e) {}
       }
@@ -679,23 +692,34 @@
       const visits = items.filter(function (i) { return i.type === 'visit'; });
       const msgs = items.filter(function (i) { return i.type === 'msg'; });
       const sids = new Set(visits.map(function (i) { return i.sid; }).filter(Boolean));
+      const today = new Date().toLocaleDateString('sv-SE');
+      const todayVisits = visits.filter(function (i) { return new Date(i.ts).toLocaleDateString('sv-SE') === today; });
+      const todaySids = new Set(todayVisits.map(function (i) { return i.sid; }).filter(Boolean));
 
+      if (visitsToday) visitsToday.textContent = String(todaySids.size || todayVisits.length);
       if (visitsTotal) visitsTotal.textContent = String(visits.length);
       if (visitorsUnique) visitorsUnique.textContent = String(sids.size || visits.length);
       if (msgsTotal) msgsTotal.textContent = String(msgs.length);
 
-      // Instagram bo'yicha guruhlash
+      function label(sid, ig) {
+        const num = String(sid || '?').replace(/^s/, '').slice(-4).toUpperCase();
+        return 'Mehmon #' + num + (ig ? ' <span class="v-ig-tag">Instagram</span>' : '');
+      }
+
+      // Mehmonlar bo'yicha guruhlash
       const byUser = {};
       visits.forEach(function (i) {
-        if (!byUser[i.u]) byUser[i.u] = { u: i.u, count: 0, last: 0 };
-        byUser[i.u].count++;
-        if (i.ts > byUser[i.u].last) byUser[i.u].last = i.ts;
+        const k = i.sid || String(i.ts);
+        if (!byUser[k]) byUser[k] = { sid: i.sid, ig: i.ig, count: 0, last: 0 };
+        byUser[k].count++;
+        if (i.ig) byUser[k].ig = true;
+        if (i.ts > byUser[k].last) byUser[k].last = i.ts;
       });
       const userList = Object.values(byUser).sort(function (a, b) { return b.last - a.last; });
       if (visitorsList) {
         visitorsList.innerHTML = userList.length
           ? userList.map(function (v) {
-              return '<div class="visitor-item"><span class="v-user">' + escapeHtml(v.u) +
+              return '<div class="visitor-item"><span class="v-user">' + label(v.sid, v.ig) +
                 '</span><span class="v-meta">' + v.count + ' marta · ' + formatTime(v.last) + '</span></div>';
             }).join('')
           : '<p class="panel-sub">Hali kirishlar yo\'q.</p>';
@@ -703,7 +727,9 @@
       if (messagesList) {
         messagesList.innerHTML = msgs.length
           ? msgs.map(function (m) {
-              return '<div class="msg-item"><div class="msg-head"><span class="v-user">' + escapeHtml(m.u) +
+              const handle = (m.m.match(/@[a-zA-Z0-9._-]{2,30}/) || [])[0];
+              const who = handle ? escapeHtml(handle) : label(m.sid, m.ig);
+              return '<div class="msg-item"><div class="msg-head"><span class="v-user">' + who +
                 '</span><span class="v-meta">' + formatTime(m.ts) + '</span></div><p>' + escapeHtml(m.m) + '</p></div>';
             }).join('')
           : '<p class="panel-sub">Hali xabar yo\'q.</p>';
