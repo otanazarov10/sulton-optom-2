@@ -1868,3 +1868,126 @@ body::before {
   .guestbook-card { padding: 18px; gap: 16px; }
   .visitor-list { max-height: 300px; }
 }
+/* ===========================================
+   Yetkazib berish banneri + bugungi statistika
+   =========================================== */
+.delivery { padding-top: 12px !important; padding-bottom: 14px !important; }
+.delivery-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--primary);
+  color: #fffdf8;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 4px 4px 0 var(--accent), var(--shadow);
+  overflow: hidden;
+}
+.delivery-card::before {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 170px;
+  height: 170px;
+  border: 1px dashed rgba(255, 253, 248, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.delivery-card::after {
+  content: '';
+  position: absolute;
+  right: 30px;
+  bottom: -60px;
+  width: 120px;
+  height: 120px;
+  border: 1px dashed rgba(255, 253, 248, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.delivery-badge {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 var(--accent);
+  transform: rotate(-3deg);
+}
+.delivery-copy { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.delivery-copy .eyebrow {
+  color: #f3d8b5;
+  padding-left: 16px;
+  margin-bottom: 4px;
+}
+.delivery-copy .eyebrow::before { background: #f3d8b5; width: 10px; }
+.delivery-copy h2 {
+  margin: 0 0 5px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.delivery-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(255, 253, 248, 0.86);
+}
+.delivery-cta {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffdf8;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  padding: 11px 16px;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--accent);
+  transition: transform var(--transition);
+}
+.delivery-cta:hover { transform: translateY(-2px); }
+
+.visitor-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vstat-today {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.vstat-today strong { color: var(--primary-dark); }
+.v-ig-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f58529, #dd2a7b);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  .delivery-card { padding: 16px; gap: 12px; border-radius: 12px; }
+  .delivery-badge { width: 44px; height: 44px; border-radius: 11px; }
+  .delivery-badge svg { width: 24px; height: 24px; }
+  .delivery-copy h2 { font-size: 1.05rem; }
+  .delivery-copy p { font-size: 0.76rem; }
+  .delivery-cta { padding: 9px 12px; font-size: 0.72rem; }
+  .delivery-cta svg { display: none; }
+  .visitor-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .delivery-card { flex-wrap: wrap; }
+  .delivery-cta { width: 100%; justify-content: center; }
+}
