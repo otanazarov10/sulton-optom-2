@@ -1991,3 +1991,171 @@ body::before {
   .delivery-card { flex-wrap: wrap; }
   .delivery-cta { width: 100%; justify-content: center; }
 }
+/* ===========================================
+   Yangi yil shukuhi — festive frontend finish
+   =========================================== */
+:root {
+  --ny-pine: #163f31;
+  --ny-pine-deep: #0e2b22;
+  --ny-gold: #e8be6b;
+  --ny-gold-soft: #f7e4bd;
+  --ny-red: #c84b4b;
+  --ny-cream: #fff9ee;
+}
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(232, 190, 107, 0.16), transparent 34%),
+    radial-gradient(circle at 88% 2%, rgba(200, 75, 75, 0.08), transparent 30%),
+    var(--bg);
+}
+.snow-canvas { opacity: 0.72 !important; }
+.lights-frame { opacity: 1 !important; }
+
+/* Garland: dark pine cord + glowing New Year bulbs */
+.garland::before {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, #1d5b43, #e8be6b, #1d5b43);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.garland-top::before, .garland-bottom::before { left: 0; right: 0; height: 2px; top: 6px; }
+.garland-bottom::before { top: auto; bottom: 6px; }
+.garland-left::before, .garland-right::before { top: 0; bottom: 0; width: 2px; left: 5px; }
+.garland-right::before { left: auto; right: 5px; }
+.garland .bulb {
+  width: 10px !important;
+  height: 14px !important;
+  border-radius: 5px 5px 7px 7px !important;
+  opacity: 1 !important;
+  animation: nyTwinkle 2.8s ease-in-out infinite !important;
+  box-shadow: 0 0 8px currentColor, 0 0 16px currentColor !important;
+}
+@keyframes nyTwinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.5; filter: brightness(0.85); }
+}
+.garland .bulb:nth-child(5n+1) { color: #e5484d !important; background: #e5484d !important; }
+.garland .bulb:nth-child(5n+2) { color: #f2c76b !important; background: #f2c76b !important; }
+.garland .bulb:nth-child(5n+3) { color: #fff2cf !important; background: #fff2cf !important; }
+.garland .bulb:nth-child(5n+4) { color: #4fbf87 !important; background: #4fbf87 !important; }
+.garland .bulb:nth-child(5n+5) { color: #f0a44b !important; background: #f0a44b !important; }
+
+/* Header — festive pine + gold */
+.site-header {
+  background: linear-gradient(180deg, var(--ny-pine-deep), var(--ny-pine)) !important;
+  border-bottom: 2px solid var(--ny-gold) !important;
+  box-shadow: 0 6px 24px rgba(14, 43, 34, 0.18);
+}
+.brand, .brand-name { color: var(--ny-cream) !important; }
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f9dfa4, var(--ny-gold));
+  color: var(--ny-pine-deep) !important;
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(255, 249, 238, 0.35), 0 0 14px rgba(232, 190, 107, 0.55);
+}
+.brand-name sup { color: var(--ny-gold) !important; }
+.nav-link { color: rgba(255, 249, 238, 0.82) !important; }
+.nav-link:hover { background: rgba(255, 249, 238, 0.12) !important; color: #fff !important; }
+.nav-link.active {
+  background: rgba(232, 190, 107, 0.18) !important;
+  color: var(--ny-gold-soft) !important;
+}
+.nav-admin { border-color: rgba(232, 190, 107, 0.55) !important; }
+.festive-bar { padding-bottom: 8px !important; }
+.festive-btn {
+  background: rgba(255, 249, 238, 0.1) !important;
+  color: var(--ny-gold-soft) !important;
+  border: 1px solid rgba(232, 190, 107, 0.5) !important;
+  border-radius: 999px !important;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.festive-btn:hover { background: rgba(232, 190, 107, 0.24) !important; transform: translateY(-1px); }
+.festive-btn[aria-pressed="false"] { background: rgba(0, 0, 0, 0.22) !important; color: rgba(255, 249, 238, 0.6) !important; }
+.festive-icon-btn { min-width: 38px; padding: 5px 10px !important; }
+.festive-note { color: var(--ny-gold) !important; letter-spacing: 0.02em; }
+
+/* Hero — warm holiday glow */
+.hero { position: relative; background: transparent !important; border-bottom: 0 !important; }
+.hero::before, .hero::after { display: none !important; }
+.hero-inner { position: relative; }
+.hero-text .eyebrow { color: var(--ny-red) !important; }
+.hero h1 { color: var(--ny-pine-deep) !important; }
+.hero h1 .accent {
+  color: var(--ny-red) !important;
+  text-decoration-color: rgba(232, 190, 107, 0.65) !important;
+}
+.hero-sub { color: #4c5a52 !important; }
+.hero-note {
+  border-left: 3px solid var(--ny-gold) !important;
+  background: linear-gradient(90deg, rgba(232, 190, 107, 0.16), transparent) !important;
+  color: #5b4d38 !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding: 8px 12px !important;
+}
+.note-dot { background: var(--ny-red) !important; box-shadow: 0 0 0 3px rgba(200, 75, 75, 0.18); }
+.hero-card {
+  border: 1px solid rgba(232, 190, 107, 0.85) !important;
+  background: var(--ny-cream) !important;
+  box-shadow: 6px 6px 0 rgba(232, 190, 107, 0.45), 0 14px 34px rgba(14, 43, 34, 0.1) !important;
+}
+.hero-card-tag {
+  background: var(--ny-pine) !important;
+  color: var(--ny-gold-soft) !important;
+  border: 1px solid var(--ny-gold) !important;
+}
+.hero-card-title, .hero-card-text { color: var(--ny-pine-deep) !important; }
+
+/* Delivery banner — gold-trimmed pine */
+.delivery-card {
+  background: linear-gradient(115deg, var(--ny-pine-deep), var(--ny-pine) 60%, #245c47) !important;
+  border: 1px solid rgba(232, 190, 107, 0.75) !important;
+  box-shadow: 5px 5px 0 var(--ny-gold), 0 12px 28px rgba(14, 43, 34, 0.14) !important;
+}
+.delivery-badge {
+  background: linear-gradient(135deg, #fff6e2, var(--ny-gold)) !important;
+  color: var(--ny-pine-deep) !important;
+  box-shadow: 3px 3px 0 var(--ny-red) !important;
+}
+.delivery-copy .eyebrow { color: var(--ny-gold) !important; }
+.delivery-copy .eyebrow::before { background: var(--ny-gold) !important; }
+.delivery-copy h2 { color: var(--ny-cream) !important; }
+.delivery-copy p { color: rgba(255, 249, 238, 0.86) !important; }
+.delivery-cta { display: none !important; }
+
+/* Catalog & cards — subtle gold detailing */
+.section-title, .eyebrow { color: var(--ny-pine-deep) !important; }
+.eyebrow { color: var(--ny-red) !important; }
+.product-card:hover {
+  border-color: rgba(232, 190, 107, 0.95) !important;
+  box-shadow: 0 10px 26px rgba(14, 43, 34, 0.12), 0 0 0 2px rgba(232, 190, 107, 0.25) !important;
+}
+.guestbook-card, .info-card { border-color: rgba(232, 190, 107, 0.6) !important; }
+.site-footer {
+  background: linear-gradient(180deg, var(--ny-pine), var(--ny-pine-deep)) !important;
+  border-top: 2px solid var(--ny-gold);
+}
+.footer-brand, .site-footer p { color: var(--ny-cream) !important; }
+.footer-brand sup { color: var(--ny-gold) !important; }
+
+@media (max-width: 600px) {
+  .site-header { background: linear-gradient(180deg, var(--ny-pine-deep), var(--ny-pine)) !important; }
+  .brand-icon { width: 26px !important; height: 26px !important; font-size: 0.9rem !important; box-shadow: 0 0 0 1px rgba(232,190,107,0.5), 0 0 10px rgba(232,190,107,0.45) !important; }
+  .hero { padding: 10px 0 8px !important; }
+  .hero-note { padding: 4px 0 4px 8px !important; font-size: 0.62rem !important; background: transparent !important; }
+  .hero-card-inner { border: 1px solid rgba(232,190,107,0.7) !important; }
+  .delivery-card { padding: 14px 15px !important; border-radius: 12px !important; }
+  .delivery-copy h2 { font-size: 1.05rem !important; }
+  .garland .bulb { width: 8px !important; height: 11px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland .bulb { animation: none !important; }
+}
