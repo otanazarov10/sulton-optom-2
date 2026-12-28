@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v19";
+const DATA_VERSION = "v21";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   // Choy va ziravor choylar
@@ -104,7 +104,7 @@ const DEFAULT_PRODUCTS = [
   { id: 143, name: "Qo'l yuvish vositasi — LUX (Binafsha / Purple Orchid)", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "images/lux-qol-yuvish-binafsha.png" },
   { id: 101, name: "Taglik — Chikako", price: 0, unit: "1 dona", category: "Ro'zg'or va gigiyena", available: true, image: "🧻" },
   // Yangi mahsulotlar (rasmlar joy-joyiga qo'shiladi)
-  { id: 123, name: "Idish yuvish vositasi, lavandali: Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🧴" },
+  { id: 123, name: "Idish yuvish vositasi, lavandali: Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/idish-luvra-lavanda.png" },
   { id: 124, name: "Idish yuvish vositasi, sariq (limon / bergamot): Lūvra", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/idish-luvra-lemon.png" },
   { id: 125, name: "Tozalash kukuni: Aprel", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/tozalash-kukuni-aprel.png" },
   { id: 126, name: "Kungaboqar yog‘i, 5 L: Алиф", price: 0, unit: "5 L", category: "Yangi mahsulotlar", available: true, image: "🫒" },
@@ -121,9 +121,9 @@ const DEFAULT_PRODUCTS = [
   { id: 137, name: "Choy Pleasure: Tess", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/choy-tess-pleasure.png" },
   { id: 138, name: "Choy Flirt: Tess", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/choy-tess-flirt.png" },
   { id: 139, name: "Choy: Curtis", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🍵" },
-  { id: 140, name: "Sariq quyuq mahsulot (turi aniq emas): Darital", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🫙" },
-  { id: 141, name: "Sariq quyuq mahsulot (turi aniq emas): Gap Yo‘q", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "🫙" },
-  { id: 142, name: "Qutidagi mahsulot (turi aniq emas): Flecha", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "📦" },
+  { id: 140, name: "Sariq quyuq mahsulot (turi aniq emas): Darital", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/darital.png" },
+  { id: 141, name: "Sariq quyuq mahsulot (turi aniq emas): Gap Yo‘q", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/gap-yoq.png" },
+  { id: 142, name: "Ko‘k choy — Flecha Premium (200 g)", price: 0, unit: "1 dona", category: "Yangi mahsulotlar", available: true, image: "images/choy-flecha.png" },
 
 ];
 
