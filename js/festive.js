@@ -56,7 +56,7 @@
         for(var i=0;i<flakes.length;i++){
           var f=flakes[i];
           ctx.beginPath();
-          ctx.fillStyle = 'rgba(255,255,255,'+f.a+')';
+          ctx.fillStyle = i % 5 === 0 ? 'rgba(233,190,105,'+Math.min(0.85,f.a+0.2)+')' : 'rgba(255,255,255,'+Math.min(0.95,f.a+0.28)+')';
           ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
           ctx.fill();
           f.y += f.s;
@@ -77,7 +77,7 @@
     var snowBtn = document.getElementById('snow-toggle');
     function setSnow(on){
       snowOn = !!on;
-      if(snowBtn){ snowBtn.textContent = snowOn ? '?? Qor: Yoniq' : '?? Qor: O\'chiq'; snowBtn.setAttribute('aria-pressed', snowOn ? 'true':'false'); }
+      if(snowBtn){ snowBtn.textContent = snowOn ? '\u2744 Qor: Yoniq' : '\u2744 Qor: O\'chiq'; snowBtn.setAttribute('aria-pressed', snowOn ? 'true':'false'); }
       if(canvas) canvas.style.display = snowOn ? 'block' : 'none';
     }
     if(snowBtn) snowBtn.addEventListener('click', function(){ setSnow(!snowOn); });
