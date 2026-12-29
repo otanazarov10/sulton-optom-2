@@ -666,9 +666,22 @@
     }
     if (refreshVisitorsBtn) refreshVisitorsBtn.disabled = true;
     try {
-      const res = await fetch(url + '/records.json?t=' + Date.now());
-      if (!res.ok) throw new Error('Baza o\'qilmadi (' + res.status + ')');
-      const raw = await res.json();
+      let raw;
+      try {
+        const res = await fetch(url + '/records.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        raw = await res.json();
+      } catch (e) {
+        // Zaxira: shifrlangan yozuvlarni shaxsiy GitHub repozitoriyidan o'qish
+        const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
+        if (!token) throw new Error('Baza o\'qilmadi');
+        const r = await fetch('https://api.github.com/repos/otanazarov10/sulton-optom-2-private/contents/visitor-records.json?t=' + Date.now(), {
+          headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!r.ok) throw new Error('Baza o\'qilmadi (' + r.status + ')');
+        const info = await r.json();
+        raw = JSON.parse(decodeBase64Utf8(info.content));
+      }
       const items = [];
       const records = raw && typeof raw === 'object' ? Object.values(raw) : [];
       for (const r of records) {
