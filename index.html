@@ -7,16 +7,14 @@
   <meta name="description" content="Mahalliy oziq-ovqat do'koni. Un, yog', shakar, qahva va boshqa kundalik mahsulotlar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=v36">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=v37">
 </head>
 <body>
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
   <div class="lights-frame" aria-hidden="true">
     <div class="garland garland-top" id="garland-top"></div>
     <div class="garland garland-bottom" id="garland-bottom"></div>
-    <div class="garland garland-left" id="garland-left"></div>
-    <div class="garland garland-right" id="garland-right"></div>
   </div>
   <header class="site-header">
     <div class="container header-inner">
@@ -30,9 +28,14 @@
       </nav>
     </div>
     <div class="container festive-bar">
-      <button id="snow-toggle" class="festive-btn" type="button" aria-pressed="true">&#10052;&#65039; Qor: Yoniq</button>
-      <button id="music-toggle" class="festive-btn festive-icon-btn" type="button" aria-pressed="false" aria-label="Musiqa" title="Musiqa">&#127925;</button>
-      <span class="festive-note">&#10024; Bayramona kayfiyat</span>
+      <button id="snow-toggle" class="festive-btn" type="button" aria-pressed="true" aria-label="Qor">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><path d="m9 5 3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3"/></svg>
+        <span class="snow-label">Qor</span>
+      </button>
+      <button id="music-toggle" class="festive-btn festive-icon-btn" type="button" aria-pressed="false" aria-label="Musiqa" title="Musiqa">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </button>
+      <span class="festive-note">Yangi yil bilan!</span>
     </div>
   </header>
 
@@ -40,19 +43,20 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
+          <p class="eyebrow">Darital · Sulton Optom</p>
           <h1>Kerakli mahsulotlar <span class="accent">bir joyda</span></h1>
-          <p class="hero-sub">Un, yog', shakar, qahva va boshqa kundalik mahsulotlarimiz bilan tanishing. Do'konimizga xush kelibsiz!</p>
+          <p class="hero-sub">Un, yog', shakar, qahva va boshqa kundalik mahsulotlar. Narxlar va mavjudligi shu yerda.</p>
           <div class="hero-note">
             <span class="note-dot"></span>
-            <span>Diqqat: sayt faqat tanishish uchun. Onlayn buyurtma mavjud emas.</span>
+            <span>Sayt faqat tanishish uchun — onlayn buyurtma yo'q, do'konga keling yoki qo'ng'iroq qiling.</span>
           </div>
         </div>
         <div class="hero-card">
           <span class="hero-card-tag">Do'kondan</span>
           <div class="hero-card-inner">
             <img class="hero-card-img" src="images/bosh-sahifa.png" alt="Sulton Optom_2 do'koni">
-            <p class="hero-card-title">Har kuni yangi mahsulotlar</p>
-            <p class="hero-card-text">Sifatli mahsulotlar va qulay xizmat. Sizni kutamiz!</p>
+            <p class="hero-card-title">Do'konimizdan bir ko'rinish</p>
+            <p class="hero-card-text">Sifatli mahsulot, qulay narx. Har kuni kutib qolamiz.</p>
           </div>
         </div>
       </div>
@@ -107,7 +111,7 @@
         </div>
 
         <div id="empty-state" class="empty-state" style="display:none;">
-          <div class="empty-icon">&#128269;</div>
+          <div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
           <h3>Hech narsa topilmadi</h3>
           <p>Qidiruv so'zingizni o'zgartirib ko'ring yoki boshqa kategoriyani tanlang.</p>
         </div>
@@ -164,13 +168,13 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=v36"></script>
-  <script src="js/festive.js?v=v36"></script>
-  <script src="js/main.js?v=v36"></script>
-  <script src="js/sulton-key.js?v=v36"></script>
-  <script src="js/sulton-config.js?v=v36"></script>
-  <script src="js/sulton-crypto.js?v=v36"></script>
-  <script src="js/sulton-guest.js?v=v36"></script>
+  <script src="js/data.js?v=v37"></script>
+  <script src="js/festive.js?v=v37"></script>
+  <script src="js/main.js?v=v37"></script>
+  <script src="js/sulton-key.js?v=v37"></script>
+  <script src="js/sulton-config.js?v=v37"></script>
+  <script src="js/sulton-crypto.js?v=v37"></script>
+  <script src="js/sulton-guest.js?v=v37"></script>
 </body>
 </html>
 
