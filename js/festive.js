@@ -12,7 +12,7 @@
         var isVertical = g.classList.contains('garland-left') || g.classList.contains('garland-right');
         g.style.display = '';
         var size = isVertical ? window.innerHeight : window.innerWidth;
-        var spacing = isVertical ? (small ? 42 : 34) : (small ? 34 : 38);
+        var spacing = isVertical ? (small ? 48 : 40) : (small ? 46 : 52);
         var count = Math.max(8, Math.floor(size / spacing));
         if (small) count = Math.min(count, isVertical ? 14 : 12);
         for (var i=0;i<count;i++){
@@ -43,10 +43,10 @@
     }
     function makeFlakes(){
       var small = window.innerWidth <= 680;
-      var n = small ? Math.min(70, Math.max(35, Math.floor(w/12))) : Math.min(160, Math.max(70, Math.floor(w/10)));
+      var n = small ? Math.min(42, Math.max(22, Math.floor(w/18))) : Math.min(85, Math.max(40, Math.floor(w/16)));
       flakes = [];
       for(var i=0;i<n;i++){
-        flakes.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2.6+0.8, s:Math.random()*0.8+0.3, d:Math.random()*0.8-0.4, a:Math.random()*0.5+0.4});
+        flakes.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2+0.7, s:Math.random()*0.55+0.25, d:Math.random()*0.6-0.3, a:Math.random()*0.4+0.3});
       }
     }
     function draw(){
@@ -56,7 +56,7 @@
         for(var i=0;i<flakes.length;i++){
           var f=flakes[i];
           ctx.beginPath();
-          ctx.fillStyle = i % 5 === 0 ? 'rgba(233,190,105,'+Math.min(0.85,f.a+0.2)+')' : 'rgba(255,255,255,'+Math.min(0.95,f.a+0.28)+')';
+          ctx.fillStyle = i % 8 === 0 ? 'rgba(201,163,91,'+Math.min(0.7,f.a+0.15)+')' : 'rgba(255,250,240,'+Math.min(0.85,f.a+0.2)+')';
           ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
           ctx.fill();
           f.y += f.s;
@@ -77,7 +77,7 @@
     var snowBtn = document.getElementById('snow-toggle');
     function setSnow(on){
       snowOn = !!on;
-      if(snowBtn){ snowBtn.textContent = snowOn ? '\u2744 Qor: Yoniq' : '\u2744 Qor: O\'chiq'; snowBtn.setAttribute('aria-pressed', snowOn ? 'true':'false'); }
+      if(snowBtn) snowBtn.setAttribute('aria-pressed', snowOn ? 'true':'false');
       if(canvas) canvas.style.display = snowOn ? 'block' : 'none';
     }
     if(snowBtn) snowBtn.addEventListener('click', function(){ setSnow(!snowOn); });
@@ -132,7 +132,7 @@
     }
     function setMusic(on){
       musicOn = !!on;
-      if(musicBtn){ musicBtn.textContent = '\uD83C\uDFB5'; musicBtn.setAttribute('aria-pressed', musicOn ? 'true':'false'); }
+      if(musicBtn) musicBtn.setAttribute('aria-pressed', musicOn ? 'true':'false');
       if(musicOn) startMusic(); else stopMusic();
     }
     if(musicBtn) {
