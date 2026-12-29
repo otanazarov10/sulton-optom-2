@@ -226,21 +226,12 @@
           <p id="visitor-msg" class="form-message" role="alert" aria-live="polite"></p>
 
           <div class="visitor-setup">
-            <h3 class="subsection-title">1. Firebase bazasini ulash (shart)</h3>
-            <p class="panel-sub" style="margin-bottom:10px;"><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> → Realtime Database → <strong>Database URL</strong> ni kiriting va «Hammaga ulash» ni bosing (GitHub token kerak). Shundan keyin xabarlar darrov ishga tushadi.</p>
+            <h3 class="subsection-title">1. Mehmonlar bazasi ulangan ✅</h3>
+            <p class="panel-sub" style="margin-bottom:10px;">Baza avtomatik ishga tushirilgan va shifrlangan nusxasi shaxsiy GitHub repozitoriyida saqlanadi. Kompyuter o'chirilib, baza manzili o'zgarganda <strong>SULTON_BACKEND_START.bat</strong> ni ishga tushiring — yangi manzil saytga o'zi ulanadi. Boshqa baza manzilini qo'lda ulash uchun:</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <input type="url" id="firebase-url" placeholder="https://...firebaseio.com" style="flex:1;min-width:220px;">
+              <input type="url" id="firebase-url" placeholder="https://... (ixtiyoriy)" style="flex:1;min-width:220px;">
               <button type="button" id="save-firebase-btn" class="btn btn-primary btn-sm">Hammaga ulash</button>
             </div>
-            <details class="setup-details">
-              <summary>Firebase'ni 2 daqiqada yaratish</summary>
-              <ol>
-                <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> → «Add project»</li>
-                <li>Bo'lim «Realtime Database» → «Create database» → rejimni tanlang</li>
-                <li>«Rules» bo'lagiga yozing: <code>{ "rules": { ".read": true, ".write": true } }</code> (ma'lumot shifrlangan, mehmonlar o'qiy olmaydi)</li>
-                <li>Yuqoridagi «Database URL» ni shu yonga joylab, «Hammaga ulash» ni bosing</li>
-              </ol>
-            </details>
           </div>
 
           <div class="visitor-setup">
