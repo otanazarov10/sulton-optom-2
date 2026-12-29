@@ -758,8 +758,8 @@
   async function saveFirebaseUrl() {
     hideMessage(visitorMsg);
     const url = (firebaseUrlInput.value || '').trim().replace(/\/+$/, '');
-    if (!/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(url)) {
-      showMessage(visitorMsg, 'To\'g\'ri Firebase Database URL kiriting (https://...firebaseio.com)', 'error');
+    if (!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(url)) {
+      showMessage(visitorMsg, 'To\'g\'ri baza manzilini kiriting (https://...)', 'error');
       return;
     }
     const token = (githubToken.value || '').trim() || localStorage.getItem('oziq_github_token') || '';
@@ -779,7 +779,7 @@
       const cur = await fetch(api, { headers: headers });
       if (!cur.ok) throw new Error('Konfiguratsiya o\'qilmadi (' + cur.status + ')');
       const info = await cur.json();
-      const content = '// Firebase Realtime Database manzili (admin panel orqali yangilanadi)\n' +
+      const content = '// Mehmonlar bazasi manzili (admin panel orqali yangilanadi)\n' +
         'const SULTON_BACKEND_URL = ' + JSON.stringify(url) + ';\n';
       await putGithubFile(api, headers, info.sha, content, 'Connect Firebase visitor backend', 'v' + Date.now());
       localStorage.setItem('sulton_backend_url', url);
