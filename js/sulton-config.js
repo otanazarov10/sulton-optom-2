@@ -1,2 +1,2 @@
 // Mehmonlar bazasi manzili (admin panel orqali almashtiriladi)
-const SULTON_BACKEND_URL = "https://operated-whale-landing-gallery.trycloudflare.com";
+const SULTON_BACKEND_URL = "https://soil-rugs-emma-cab.trycloudflare.com";
