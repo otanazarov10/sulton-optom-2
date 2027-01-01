@@ -1,5 +1,5 @@
 // Default mahsulotlar va localStorage yordamchi funksiyalar
-const DATA_VERSION = "v1798559101816";
+const DATA_VERSION = "v1798790612464";
 const DATA_VERSION_KEY = "oziq_data_version";
 const DEFAULT_PRODUCTS = [
   {"id":1,"name":"Ko'k choy — Exclusive №110","price":0,"unit":"1 dona","category":"Choy va ziravorlar","available":true,"image":"images/choy-exclusive-110.png"},
@@ -53,7 +53,7 @@ const DEFAULT_PRODUCTS = [
   {"id":61,"name":"Shokoladli pasta — Chococream","price":0,"unit":"1 dona","category":"Shirinliklar","available":true,"image":"images/shokolad-chococream.png"},
   {"id":62,"name":"Shokoladli pasta — Chocotella Duo","price":0,"unit":"1 dona","category":"Shirinliklar","available":true,"image":"images/shokolad-chocotella-duo.png"},
   {"id":64,"name":"Mayonez — Chimboy","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/mayonez-chimboy.png"},
-  {"id":65,"name":"Ketchup — Chimboy","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/sous-chimboy.png"},
+  {"id":65,"name":"Ketchup — Chimboy","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"📦"},
   {"id":66,"name":"Pishloqli sous — Chimboy","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/sous-chimboy.png"},
   {"id":68,"name":"Tomat pastasi — O'rikzor Baraka Savdo","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/tomat-orikzor.png"},
   {"id":69,"name":"Bodring (kornishon) — ECO","price":0,"unit":"1 dona","category":"Sous va konservalar","available":true,"image":"images/bodring-ozurcy.png"},
